@@ -289,8 +289,8 @@
     },
     {
       "path": "docs/CI.md",
-      "bytes": 4278,
-      "sha256": "e374c0469d2193368b0fa5c926ddac28e4edcdbded2b04050c6cb6585462d6cd"
+      "bytes": 5641,
+      "sha256": "7e1c94b0073613af48cde029db4887d1c9fc89606f9e4eb178ea7f16e79b4cdf"
     },
     {
       "path": "docs/INTERVIEW.md",
@@ -581,6 +581,71 @@
       "path": "evidence/ci/46336847062/video-conversion.json",
       "bytes": 10913,
       "sha256": "1b753af07aea78227bbc492f062d29aba29a452ab489e3bbe23dece70434828e"
+    },
+    {
+      "path": "evidence/ci/46338852358/actual-browser-workflow/calendar.png",
+      "bytes": 167002,
+      "sha256": "d57e327e1fee9170b1780bb17b86c2e8868aeca81f46e8f165725e5122ed3202"
+    },
+    {
+      "path": "evidence/ci/46338852358/actual-browser-workflow/cancelled.png",
+      "bytes": 197625,
+      "sha256": "371743bef5cdca05bd8acadaa9a1749d9be9f460491a22c2b59a2fb4f2e110e1"
+    },
+    {
+      "path": "evidence/ci/46338852358/actual-browser-workflow/checks.json",
+      "bytes": 1051,
+      "sha256": "c6815d4ca09bb44ba2e17004f1827b053b62345c8a8973efd1a452fb4a155a76"
+    },
+    {
+      "path": "evidence/ci/46338852358/actual-browser-workflow/diagnostics.png",
+      "bytes": 257556,
+      "sha256": "ec1ac9c531684db14237a7ad27b576d2877f2dd107084761a53fe89130bdb7be"
+    },
+    {
+      "path": "evidence/ci/46338852358/actual-browser-workflow/download-check.json",
+      "bytes": 1617,
+      "sha256": "00709b1b90a9aa7165294c20614a8d948943cff0a9a2af557fae28ba65864b41"
+    },
+    {
+      "path": "evidence/ci/46338852358/actual-browser-workflow/mobile.png",
+      "bytes": 114971,
+      "sha256": "625c1a09bc74ad855ac887e41c711dfce926dd712d5b7b1d2e6202c4efd36b12"
+    },
+    {
+      "path": "evidence/ci/46338852358/actual-browser-workflow/server.log",
+      "bytes": 40,
+      "sha256": "6cde331acb6fca0d2543ae15e52d06a42b78ac65194cdbd92c1bdc2d5e77fdf9"
+    },
+    {
+      "path": "evidence/ci/46338852358/actual-browser-workflow/trace.zip",
+      "bytes": 7915908,
+      "sha256": "5420bb67ebe2bad691c71e0bf139dd2b39af84892bfa391c5e9589840699dd6d"
+    },
+    {
+      "path": "evidence/ci/46338852358/actual-browser-workflow/video/3a29848be9462ed54ca5d2f401bf9197.webm",
+      "bytes": 1248443,
+      "sha256": "115cedca13bfbe8b176a11d0ee0604cdcc000c0ea3284478f2d67eb9df84785f"
+    },
+    {
+      "path": "evidence/ci/46338852358/browser-workflow.mp4",
+      "bytes": 1283724,
+      "sha256": "0177f3021e91b7fcabe1067bf53bf87400037a05aa2caa0a9d3c5d4fecc7e811"
+    },
+    {
+      "path": "evidence/ci/46338852358/manifest.json",
+      "bytes": 2197,
+      "sha256": "fa7ecee245be5da7355015b7feb24bdf4ba3911534ce797a48e4315bac6f611b"
+    },
+    {
+      "path": "evidence/ci/46338852358/run.json",
+      "bytes": 13612,
+      "sha256": "24a70b968f39e9118ea5d6be6a4e449171ef437faade805bfbf56341ef1eddd5"
+    },
+    {
+      "path": "evidence/ci/46338852358/video-conversion.json",
+      "bytes": 8650,
+      "sha256": "caa9233f94f2d4b14dfb0fa9b025dd02917a3ddbec4d31d0194a9adab1469877"
     },
     {
       "path": "evidence/independent-reconciliation.json",

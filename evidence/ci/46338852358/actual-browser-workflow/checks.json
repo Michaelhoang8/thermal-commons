@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "checks": [
+    "native scenario, calendar-only difference and keyboard hour selection",
+    "real native execution and independently reconciled JSON/CSV downloads",
+    "idempotent reuse and cancellation preserving accepted selection",
+    "mobile layout and real preserved Poisson worker comparison",
+    "narrow day-profile: 12 px labels, fixed readable height and five bounded non-overlapping ticks"
+  ],
+  "browser": "Chromium / Playwright 1.58.0",
+  "mobile_day_profile": {
+    "width": 350,
+    "height": 190,
+    "ticks": [
+      {
+        "left": 38,
+        "right": 64
+      },
+      {
+        "left": 105.20832824707031,
+        "right": 133.2083282470703
+      },
+      {
+        "left": 180.7083282470703,
+        "right": 206.7083282470703
+      },
+      {
+        "left": 255.20834350585938,
+        "right": 281.2083435058594
+      },
+      {
+        "left": 309,
+        "right": 337
+      }
+    ],
+    "labelPixels": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ]
+  }
+}

@@ -1,5 +1,20 @@
 # Hosted execution evidence
 
+## Responsive chart follow-up
+
+[Run 46338852358](https://github.com/Michaelhoang8/thermal-commons/actions/runs/46338852358) passed all three jobs for `f11dc4c3658f3d02db4348447c7e1f87b74a9fa1`. Its browser run measured a 350 × 190 px daily chart, eight 12 px labels and five bounded, non-overlapping hour ticks. This follows the parent-operated check at a 375 px document width; those are separate browser environments.
+
+The updated [23.28-second recording](../evidence/ci/46338852358/browser-workflow.mp4), [original browser artifact manifest](../evidence/ci/46338852358/manifest.json), [checks](../evidence/ci/46338852358/actual-browser-workflow/checks.json) and [run metadata](../evidence/ci/46338852358/run.json) are retained. The compatibility recording preserves all 582 frames and their presentation times; [conversion evidence](../evidence/ci/46338852358/video-conversion.json) records the lossy encoding. The original WebM and trace remain in the artifact directory. The two native job outcomes are recorded, but their new artifact payloads were not copied for this UI follow-up. Earlier native evidence below remains intact.
+
+<details>
+<summary>Updated hosted mobile screenshot</summary>
+
+![Responsive daily profile with readable axis labels](../evidence/ci/46338852358/actual-browser-workflow/mobile.png)
+
+</details>
+
+## Initial native qualification
+
 [GitHub Actions run 46336847062](https://github.com/Michaelhoang8/thermal-commons/actions/runs/46336847062) completed all three jobs successfully for commit `199ac08760a94eb1e36d10dc66df802887397c0d`:
 
 | Job | Actual scope |

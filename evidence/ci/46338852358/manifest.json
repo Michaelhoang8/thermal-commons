@@ -1,0 +1,64 @@
+{
+  "source_artifact_id": 15340199659,
+  "source_zip_sha256": "3cd5533c8846b8c43451a13a90122d0425e8446d83a1b559c8842168f6814fac",
+  "scope": "Exact original extracted browser artifact bytes. Browser checks and retained download-verifier result validated; raw native CSV/SQLite not uploaded, so no second raw-data oracle claimed.",
+  "files": [
+    {
+      "path": "actual-browser-workflow/calendar.png",
+      "bytes": 167002,
+      "sha256": "d57e327e1fee9170b1780bb17b86c2e8868aeca81f46e8f165725e5122ed3202",
+      "width": 1440,
+      "height": 1167,
+      "format": "PNG"
+    },
+    {
+      "path": "actual-browser-workflow/cancelled.png",
+      "bytes": 197625,
+      "sha256": "371743bef5cdca05bd8acadaa9a1749d9be9f460491a22c2b59a2fb4f2e110e1",
+      "width": 1440,
+      "height": 1167,
+      "format": "PNG"
+    },
+    {
+      "path": "actual-browser-workflow/checks.json",
+      "bytes": 1051,
+      "sha256": "c6815d4ca09bb44ba2e17004f1827b053b62345c8a8973efd1a452fb4a155a76"
+    },
+    {
+      "path": "actual-browser-workflow/diagnostics.png",
+      "bytes": 257556,
+      "sha256": "ec1ac9c531684db14237a7ad27b576d2877f2dd107084761a53fe89130bdb7be",
+      "width": 1440,
+      "height": 1167,
+      "format": "PNG"
+    },
+    {
+      "path": "actual-browser-workflow/download-check.json",
+      "bytes": 1617,
+      "sha256": "00709b1b90a9aa7165294c20614a8d948943cff0a9a2af557fae28ba65864b41"
+    },
+    {
+      "path": "actual-browser-workflow/mobile.png",
+      "bytes": 114971,
+      "sha256": "625c1a09bc74ad855ac887e41c711dfce926dd712d5b7b1d2e6202c4efd36b12",
+      "width": 390,
+      "height": 1759,
+      "format": "PNG"
+    },
+    {
+      "path": "actual-browser-workflow/server.log",
+      "bytes": 40,
+      "sha256": "6cde331acb6fca0d2543ae15e52d06a42b78ac65194cdbd92c1bdc2d5e77fdf9"
+    },
+    {
+      "path": "actual-browser-workflow/trace.zip",
+      "bytes": 7915908,
+      "sha256": "5420bb67ebe2bad691c71e0bf139dd2b39af84892bfa391c5e9589840699dd6d"
+    },
+    {
+      "path": "actual-browser-workflow/video/3a29848be9462ed54ca5d2f401bf9197.webm",
+      "bytes": 1248443,
+      "sha256": "115cedca13bfbe8b176a11d0ee0604cdcc000c0ea3284478f2d67eb9df84785f"
+    }
+  ]
+}
