@@ -190,6 +190,9 @@ function svgNode(tag, attrs) {
 function drawDay() {
   const day = Math.floor(selected / 24),
     svg = $('day-profile');
+  const viewWidth = svg.getBoundingClientRect().width;
+  if (viewWidth <= 0) return;
+  svg.setAttribute('viewBox', `0 0 ${viewWidth} 190`);
   svg.replaceChildren();
   const gas = report.series['NaturalGas:Facility'].values
     .slice(day * 24, day * 24 + 24)
@@ -198,13 +201,24 @@ function drawDay() {
     .slice(day * 24, day * 24 + 24)
     .map((v) => v / 3_600_000);
   const max = Math.max(...gas, ...electric, 1),
-    left = 42,
+    left = 38,
     bottom = 160,
-    width = 700;
+    width = viewWidth - left - 14,
+    step = width / 24,
+    groupWidth = Math.min(20, step * 0.82),
+    gap = Math.min(2, step * 0.15),
+    barWidth = (groupWidth - gap) / 2;
   for (const fraction of [0, 0.5, 1]) {
     const y = bottom - fraction * 135;
     svg.append(
-      svgNode('line', { x1: left, x2: 752, y1: y, y2: y, stroke: '#414747', 'stroke-width': '.7' }),
+      svgNode('line', {
+        x1: left,
+        x2: left + width,
+        y1: y,
+        y2: y,
+        stroke: '#414747',
+        'stroke-width': '.7',
+      }),
     );
     const text = svgNode('text', {
       x: 1,
@@ -217,31 +231,35 @@ function drawDay() {
     svg.append(text);
   }
   for (let h = 0; h < 24; h++) {
-    const x = left + (h * width) / 24;
+    const x = left + h * step + (step - groupWidth) / 2;
     if (h === selected % 24)
-      svg.append(svgNode('rect', { x: x - 2, y: 8, width: 28, height: 155, fill: '#ffffff08' }));
+      svg.append(
+        svgNode('rect', { x: left + h * step, y: 8, width: step, height: 155, fill: '#ffffff08' }),
+      );
     svg.append(
       svgNode('rect', {
         x,
         y: bottom - (gas[h] / max) * 135,
-        width: 9,
+        width: barWidth,
         height: Math.max(0.5, (gas[h] / max) * 135),
         fill: '#eea176',
       }),
     );
     svg.append(
       svgNode('rect', {
-        x: x + 10,
+        x: x + barWidth + gap,
         y: bottom - (electric[h] / max) * 135,
-        width: 9,
+        width: barWidth,
         height: Math.max(0.5, (electric[h] / max) * 135),
         fill: '#81c7be',
       }),
     );
     if (h % 6 === 0 || h === 23) {
       const label = svgNode('text', {
-        x,
+        x: h === 0 ? left : h === 23 ? left + width : left + (h + 0.5) * step,
         y: 184,
+        'text-anchor': h === 0 ? 'start' : h === 23 ? 'end' : 'middle',
+        class: 'hour-tick',
         fill: '#b6b5af',
         'font-size': 12,
         'font-family': 'Gabarito',
@@ -497,6 +515,9 @@ $('calendar').addEventListener('keydown', (event) => {
   }
 });
 new ResizeObserver(draw).observe($('calendar'));
+new ResizeObserver(() => {
+  if (report) drawDay();
+}).observe($('day-profile'));
 window.addEventListener('pagehide', () => {
   closing = true;
 });

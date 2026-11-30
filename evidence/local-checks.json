@@ -99,7 +99,7 @@
   "source_sha256_lf": {
     "scripts/acquire_sources.py": "4345a9191dd578b0c6e652e0c5a463861e7661ebe4431bc7d4f5387efb85a1a0",
     "scripts/bootstrap_energyplus.py": "8cb9dd868603f8db3cde916c3ca2f9089aeb0f836e46bcdcc1b1223276e39734",
-    "scripts/browser_checks.py": "7e7090db9d75f467214629a7d1c8de82239569612018ec52db5e67bfd36a5be6",
+    "scripts/browser_checks.py": "89f56231a57f2df8d1e86d0db1405f08a7c8b2bb35df017c3ba0600b6254286a",
     "scripts/build_examples.py": "b86f072570618f4d7e39dc7dff52275b425feaf608fa55a44522e93ea972f25e",
     "scripts/convert_sources.py": "3a51b18d532e28ad193ea650cf59334d418fcaa9c4d48cbf0c829fff2abb7399",
     "scripts/drill_native.py": "19997fa289406c9e627b35d7e5b2490d4f5c6a2c4cc7ad4ab0b4852c06923e1a",
@@ -116,7 +116,7 @@
     "thermal/report.py": "995ba78eb69e670c0f440dc2a931f0eca5a0e65a5d457d3549d4c13abcfa9b6d",
     "thermal/server.py": "4b87949110a1652e25f7e424848165624bb6b929a4be999f71fdaf29098762e0",
     "thermal/service.py": "8f5a27f9e730672470cf46de6195920bf3aa98cf5f03bb5a249053e9c1897543",
-    "web/app.js": "5369949c3b3d0441d5758b4a3707795e4f70004f783bdc3b5599bddfd7c6f983",
+    "web/app.js": "c1d240c788a2b58db5fd20f999d9f77cedc78c09a387dc1b191876479bae7341",
     "web/index.html": "9cbd184202a9fb93f767ee9c16aab25f723ceffe6831c520ec03ea756028f8c9",
     "web/legacy-theme.css": "06e640860361a45397ffbcd2f79c421ae32ee6a3c61f7347d8591c61f59870a1",
     "web/style.css": "1ce33d8f8ae9468a5fa45e2e5eec9a1ab45f4b0e4f0783fd1a5a8a577c63162d",
@@ -208,6 +208,57 @@
           "returncode": 0,
           "elapsed_seconds": 0.13548190001165494,
           "log_sha256": "3e3a7dee698600ac81836fa6d454975f3039bdad4a86234ecf66a01c7c41c3c2"
+        }
+      ]
+    },
+    {
+      "reason": "Frontend rendering geometry and hosted browser assertion only; no analytical model, simulation values, accepted native outputs or earlier media bytes changed. Use actual displayed width at fixed 190 px height; responsive bar slots, five bounded hour labels, ResizeObserver and hosted DOM geometry assertions.",
+      "previous_source_sha256_lf": {
+        "web/app.js": "5369949c3b3d0441d5758b4a3707795e4f70004f783bdc3b5599bddfd7c6f983",
+        "scripts/browser_checks.py": "7e7090db9d75f467214629a7d1c8de82239569612018ec52db5e67bfd36a5be6"
+      },
+      "checks": [
+        {
+          "command": [
+            "node",
+            "--check",
+            "web/app.js"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.037975499988533556,
+          "log_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "command": [
+            "node",
+            "node_modules/prettier/bin/prettier.cjs",
+            "--check",
+            "web/app.js"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.15890000003855675,
+          "log_sha256": "6d83a3564f7f607a548332e41eaafbcd07cb5356c80db107b0460bd253c93ea0"
+        },
+        {
+          "command": [
+            "ruff",
+            "check",
+            "scripts/browser_checks.py"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.021047099959105253,
+          "log_sha256": "98733c3446b52dc3e6b6943142b19a142025d9727521f6abc3783a20e4b6d3c6"
+        },
+        {
+          "command": [
+            "ruff",
+            "format",
+            "--check",
+            "scripts/browser_checks.py"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.01934080000501126,
+          "log_sha256": "929bb64066281b384004498c5db2e92f00fc029412ce6f0a20e21309dbc3f07a"
         }
       ]
     }

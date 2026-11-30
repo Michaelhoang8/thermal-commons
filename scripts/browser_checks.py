@@ -136,6 +136,34 @@ def main():
                 checks.append("idempotent reuse and cancellation preserving accepted selection")
                 page.get_by_role("button", name="Close simulation panel", exact=True).click()
                 page.set_viewport_size({"width": 390, "height": 844})
+                page.wait_for_function("""() => {
+                  const svg = document.querySelector('#day-profile');
+                  return Math.abs(svg.viewBox.baseVal.width - svg.getBoundingClientRect().width) < 0.1;
+                }""")
+                day_geometry = page.locator("#day-profile").evaluate("""svg => {
+                  const box = svg.getBoundingClientRect();
+                  const matrix = svg.getScreenCTM();
+                  const ticks = [...svg.querySelectorAll('.hour-tick')].map(node => {
+                    const r = node.getBoundingClientRect();
+                    return {left:r.left - box.left, right:r.right - box.left};
+                  });
+                  return {
+                    width:box.width, height:box.height, ticks,
+                    labelPixels:[...svg.querySelectorAll('text')].map(node =>
+                      parseFloat(getComputedStyle(node).fontSize) * Math.hypot(matrix.a, matrix.b))
+                  };
+                }""")
+                assert day_geometry["height"] >= 185
+                assert min(day_geometry["labelPixels"]) >= 11.9
+                assert len(day_geometry["ticks"]) == 5
+                assert all(
+                    0 <= tick["left"] < tick["right"] <= day_geometry["width"]
+                    for tick in day_geometry["ticks"]
+                )
+                assert all(
+                    a["right"] + 2 <= b["left"]
+                    for a, b in zip(day_geometry["ticks"], day_geometry["ticks"][1:])
+                )
                 assert page.evaluate(
                     "document.documentElement.scrollWidth <= document.documentElement.clientWidth"
                 )
@@ -147,6 +175,9 @@ def main():
                     "getComputedStyle(document.body).fontFamily.includes('Gabarito')"
                 )
                 checks.append("mobile layout and real preserved Poisson worker comparison")
+                checks.append(
+                    "narrow day-profile: 12 px labels, fixed readable height and five bounded non-overlapping ticks"
+                )
                 assert not errors, errors
             except Exception:
                 page.screenshot(path=str(directory / "failure.png"), full_page=True)
@@ -157,7 +188,12 @@ def main():
                 browser.close()
         (directory / "checks.json").write_text(
             json.dumps(
-                {"passed": True, "checks": checks, "browser": "Chromium / Playwright 1.58.0"},
+                {
+                    "passed": True,
+                    "checks": checks,
+                    "browser": "Chromium / Playwright 1.58.0",
+                    "mobile_day_profile": day_geometry,
+                },
                 indent=2,
             )
             + "\n",

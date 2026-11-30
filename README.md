@@ -70,6 +70,10 @@ The weather is **NRCan CWEC 2023, Calgary International A, station 3031092**, pr
 
 [Watch the actual hosted workflow recording](evidence/ci/46336847062/browser-workflow.mp4) · [Hosted calendar PNG](evidence/ci/46336847062/actual-browser-workflow/calendar.png) · [Hosted mobile PNG](evidence/ci/46336847062/actual-browser-workflow/mobile.png)
 
+The following later mobile capture verifies the responsive day-profile correction: 12 px labels and a 335 × 190 chart, with five bounded hour ticks. Earlier captures and the original hosted recording remain unchanged and predate this visual correction. [Follow-up evidence](evidence/mobile-dayprofile-browser.json) · [Exact capture identity](docs/screenshots/mobile-dayprofile-manifest.json).
+
+![Responsive mobile day profile with readable labels](docs/screenshots/mobile-dayprofile.jpg)
+
 These are actual local browser captures. The custom scenario uses lighting factor **0.82** and infiltration factor **0.71**. Its downloaded JSON, all 8,760 CSV rows and every native archive member independently match the immutable accepted result. The later **0.83 / 0.71** attempt was cancelled without replacing that result.
 
 ![Hourly energy calendar](docs/screenshots/calendar.jpg)

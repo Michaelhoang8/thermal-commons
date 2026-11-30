@@ -14,6 +14,8 @@ The [original run metadata](../evidence/ci/46336847062/run.json) records the job
 
 The hosted browser recording is [available as MP4](../evidence/ci/46336847062/browser-workflow.mp4), with the [original WebM](../evidence/ci/46336847062/actual-browser-workflow/video/a0069e1f0bb33d775915d33f6923245c.webm) and [trace](../evidence/ci/46336847062/actual-browser-workflow/trace.zip) preserved. The MP4 is a compatibility transcode, not a new capture. It retains all 506 frames, their presentation times, 1280 × 720 dimensions and 20.24-second duration, without cuts, speed changes or overlays. Encoding changes pixels; it is not described as a lossless copy. Exact probes, commands and hashes are in [video-conversion.json](../evidence/ci/46336847062/video-conversion.json).
 
+The original hosted mobile image revealed that a fixed SVG viewBox reduced day-profile label sizes on narrow layouts. A later frontend-only correction uses the actual display width while retaining a 190 px plot height. [The separate local follow-up](../evidence/mobile-dayprofile-browser.json) confirms 12 px labels, bounded non-overlapping ticks and no page overflow; [its capture](screenshots/mobile-dayprofile.jpg) follows the correction. Original hosted artifacts below remain byte-identical and are not relabeled as corrected captures. Hosted assertions for this geometry were added, with their execution status recorded in subsequent workflow runs.
+
 ![Hosted calendar check](../evidence/ci/46336847062/actual-browser-workflow/calendar.png)
 
 <details>

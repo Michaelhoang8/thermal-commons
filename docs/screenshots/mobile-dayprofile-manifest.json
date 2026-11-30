@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "scope": "Actual later parent-operated browser capture after the responsive day-profile rendering fix; original ten-image manifest and original CI media are preserved unchanged.",
+  "image": {
+    "path": "docs/screenshots/mobile-dayprofile.jpg",
+    "bytes": 36995,
+    "sha256": "22b8dcc6db980b0462e76156a9305d4c39b7b5d3b72ed32d110d121690e66855",
+    "width": 375,
+    "height": 812
+  },
+  "context": "Accepted custom 0.82 / 0.71 scenario c9726903\u2026, January 2. Mobile 335 by 190 chart, 12 px labels, five bounded non-overlapping hour ticks. No simulation rerun.",
+  "browser_evidence": {
+    "path": "evidence/mobile-dayprofile-browser.json",
+    "sha256": "7fbcbcb24a62a1cca24453d50ecd13696aa603389b8993f654f15519c7314e59"
+  },
+  "source_sha256_lf": {
+    "web/app.js": "c1d240c788a2b58db5fd20f999d9f77cedc78c09a387dc1b191876479bae7341",
+    "web/index.html": "9cbd184202a9fb93f767ee9c16aab25f723ceffe6831c520ec03ea756028f8c9",
+    "web/style.css": "1ce33d8f8ae9468a5fa45e2e5eec9a1ab45f4b0e4f0783fd1a5a8a577c63162d",
+    "scripts/browser_checks.py": "89f56231a57f2df8d1e86d0db1405f08a7c8b2bb35df017c3ba0600b6254286a"
+  }
+}

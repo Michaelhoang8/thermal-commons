@@ -54,7 +54,7 @@ def main():
         raise ValueError(f"Broken local links: {broken}")
     result = {
         "schema": 1,
-        "scope": "Exact Git-filtered candidate deliverables, excluding this self-referential inventory. No ignored runtime or dependency files.",
+        "scope": "Exact candidate working-tree bytes, excluding this self-referential inventory. Before publication these hashes are compared with the staged Git blobs. No ignored runtime or dependency files.",
         "files": inventory,
         "local_markdown_links": "passed",
     }
