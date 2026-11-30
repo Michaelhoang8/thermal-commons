@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "workflow_run": 46336847062,
+  "url": "https://github.com/Michaelhoang8/thermal-commons/actions/runs/46336847062",
+  "head_sha": "199ac08760a94eb1e36d10dc66df802887397c0d",
+  "original_artifact_zip_digest_scope": "ZIP digests verified by parent after connector download; original extracted tree copied byte-for-byte.",
+  "artifact_zip_digests": {
+    "native-windows-2022": "sha256:846e7a71e4fa39d5ca8882a2f3e36002f9b896f15e338d14ddccd979f0b0998b",
+    "native-ubuntu-24.04": "sha256:e254fbc9ea63446df351e068889af0f63a56ab52d25aad4dd8ddd395bf768d52",
+    "actual-browser-workflow": "sha256:298a5acf600801fdc0027974202a9bf880fd54bed9119f701d3184a343fe2c95"
+  },
+  "original_files": [
+    {
+      "path": "evidence/ci/46336847062/native-windows-2022/fresh-reference.json",
+      "bytes": 1663,
+      "sha256": "0034a764ee19f4a7d259337eb903d817a875b76e2bb07784d79e8a933a39aa58",
+      "artifact_name": "native-windows-2022",
+      "path_in_artifact": "fresh-reference.json"
+    },
+    {
+      "path": "evidence/ci/46336847062/native-windows-2022/native-ci/eplusout.end",
+      "bytes": 98,
+      "sha256": "8e00ad4d6605a40e8fb9e13658f93a75f5976feadac1aaa29f897251eb1518f0",
+      "artifact_name": "native-windows-2022",
+      "path_in_artifact": "native-ci/eplusout.end"
+    },
+    {
+      "path": "evidence/ci/46336847062/native-windows-2022/native-ci/eplusout.err",
+      "bytes": 1909,
+      "sha256": "95b45726c55949f4c933d5262c535b5aed9b81d32e6be929cadf7865418af594",
+      "artifact_name": "native-windows-2022",
+      "path_in_artifact": "native-ci/eplusout.err"
+    },
+    {
+      "path": "evidence/ci/46336847062/native-windows-2022/native-ci/manifest.json",
+      "bytes": 10595,
+      "sha256": "ecd34979df2920c3fb7cbed9e2f4fd57ba0ccb92874470dc20e83016c3fb809d",
+      "artifact_name": "native-windows-2022",
+      "path_in_artifact": "native-ci/manifest.json"
+    },
+    {
+      "path": "evidence/ci/46336847062/native-windows-2022/native-ci/report.json.gz",
+      "bytes": 1185018,
+      "sha256": "27b57b230e2fee1d509f8e5d12726a1159cb917ea285feba5b448961b41ad252",
+      "artifact_name": "native-windows-2022",
+      "path_in_artifact": "native-ci/report.json.gz"
+    },
+    {
+      "path": "evidence/ci/46336847062/native-windows-2022/native-ci/stdout.log",
+      "bytes": 7738,
+      "sha256": "538de94507bb8d2c4da83bd476560624560380019ef3108b6aa47bcb644c21b9",
+      "artifact_name": "native-windows-2022",
+      "path_in_artifact": "native-ci/stdout.log"
+    },
+    {
+      "path": "evidence/ci/46336847062/native-windows-2022/native-recovery.json",
+      "bytes": 8811,
+      "sha256": "d7e2d4069cc37634537ca3609ea2a23b8e9e63d2a1f48260349f1df9dd2f2833",
+      "artifact_name": "native-windows-2022",
+      "path_in_artifact": "native-recovery.json"
+    },
+    {
+      "path": "evidence/ci/46336847062/native-windows-2022/retained-reference.json",
+      "bytes": 5503,
+      "sha256": "a7cac5195a59363ba63c419b936839f4f9c4d3eeef79dde8e644f10f5625fdbc",
+      "artifact_name": "native-windows-2022",
+      "path_in_artifact": "retained-reference.json"
+    },
+    {
+      "path": "evidence/ci/46336847062/native-ubuntu-24.04/fresh-reference.json",
+      "bytes": 1615,
+      "sha256": "f37b3135b12cf1a3c45d9ffeac0161a007c268ada0f351d918d3d1dfa77654eb",
+      "artifact_name": "native-ubuntu-24.04",
+      "path_in_artifact": "fresh-reference.json"
+    },
+    {
+      "path": "evidence/ci/46336847062/native-ubuntu-24.04/native-ci/eplusout.end",
+      "bytes": 97,
+      "sha256": "6e84de08d8f993bb4fda5a041edaa0ed891e81518a87977c6be02b6056a14dab",
+      "artifact_name": "native-ubuntu-24.04",
+      "path_in_artifact": "native-ci/eplusout.end"
+    },
+    {
+      "path": "evidence/ci/46336847062/native-ubuntu-24.04/native-ci/eplusout.err",
+      "bytes": 1879,
+      "sha256": "7554cc94aea2259876a1aa36dd74b46b6c022be7dfe2c429cf6df52d82776c9c",
+      "artifact_name": "native-ubuntu-24.04",
+      "path_in_artifact": "native-ci/eplusout.err"
+    },
+    {
+      "path": "evidence/ci/46336847062/native-ubuntu-24.04/native-ci/manifest.json",
+      "bytes": 4794,
+      "sha256": "0f48843324380da39ef60cf5c6864702cf4e88278809bbb8d1b119b217c5a5ee",
+      "artifact_name": "native-ubuntu-24.04",
+      "path_in_artifact": "native-ci/manifest.json"
+    },
+    {
+      "path": "evidence/ci/46336847062/native-ubuntu-24.04/native-ci/report.json.gz",
+      "bytes": 1181613,
+      "sha256": "1f3e7edd83a1658a9647045acbed9ddd6963a07d0facc2d29305aaeedb2fb27c",
+      "artifact_name": "native-ubuntu-24.04",
+      "path_in_artifact": "native-ci/report.json.gz"
+    },
+    {
+      "path": "evidence/ci/46336847062/native-ubuntu-24.04/native-ci/stdout.log",
+      "bytes": 7564,
+      "sha256": "596a30fcf09fdfab8e18b490b0cff313e828ad56f4d1966e97d6b74921852856",
+      "artifact_name": "native-ubuntu-24.04",
+      "path_in_artifact": "native-ci/stdout.log"
+    },
+    {
+      "path": "evidence/ci/46336847062/native-ubuntu-24.04/native-recovery.json",
+      "bytes": 2442,
+      "sha256": "86ab4a8d2c2b97ecb13c6130318e2aa62adf14fcdbaad2083960eddcb4354e41",
+      "artifact_name": "native-ubuntu-24.04",
+      "path_in_artifact": "native-recovery.json"
+    },
+    {
+      "path": "evidence/ci/46336847062/native-ubuntu-24.04/retained-reference.json",
+      "bytes": 5340,
+      "sha256": "4848d0857a0f9e9b080f4d3f12c35879963139e2c266d95e6f17d6460abde18c",
+      "artifact_name": "native-ubuntu-24.04",
+      "path_in_artifact": "retained-reference.json"
+    },
+    {
+      "path": "evidence/ci/46336847062/actual-browser-workflow/calendar.png",
+      "bytes": 166531,
+      "sha256": "dded65d999a07822cbecdbd6e10886c16fc754910a67854d99db8d2cfa178707",
+      "artifact_name": "actual-browser-workflow",
+      "path_in_artifact": "calendar.png"
+    },
+    {
+      "path": "evidence/ci/46336847062/actual-browser-workflow/cancelled.png",
+      "bytes": 196869,
+      "sha256": "51457a3e318a7616e1cd7aa5b8484e21ea889281ffb73f8e2fc99c593a363c8a",
+      "artifact_name": "actual-browser-workflow",
+      "path_in_artifact": "cancelled.png"
+    },
+    {
+      "path": "evidence/ci/46336847062/actual-browser-workflow/checks.json",
+      "bytes": 375,
+      "sha256": "a38f8daf54a8054a7d23ce2d6ce1ebdf6b5bb660074178a913fb505c12d13ee9",
+      "artifact_name": "actual-browser-workflow",
+      "path_in_artifact": "checks.json"
+    },
+    {
+      "path": "evidence/ci/46336847062/actual-browser-workflow/diagnostics.png",
+      "bytes": 255838,
+      "sha256": "496e55fc9e01a5f6ad7f9b9ba28fa4db21c53bc89c95b849211808d486a2e1dd",
+      "artifact_name": "actual-browser-workflow",
+      "path_in_artifact": "diagnostics.png"
+    },
+    {
+      "path": "evidence/ci/46336847062/actual-browser-workflow/download-check.json",
+      "bytes": 1617,
+      "sha256": "00709b1b90a9aa7165294c20614a8d948943cff0a9a2af557fae28ba65864b41",
+      "artifact_name": "actual-browser-workflow",
+      "path_in_artifact": "download-check.json"
+    },
+    {
+      "path": "evidence/ci/46336847062/actual-browser-workflow/mobile.png",
+      "bytes": 113746,
+      "sha256": "9128a40bd45b145ff7f4b2753abef214f7bef21b5bfd8e38eaa00a9598b9606c",
+      "artifact_name": "actual-browser-workflow",
+      "path_in_artifact": "mobile.png"
+    },
+    {
+      "path": "evidence/ci/46336847062/actual-browser-workflow/server.log",
+      "bytes": 40,
+      "sha256": "26b0c22854692e3b1616a6b0d2037585e7feb59215efb5730011cf626c0175b2",
+      "artifact_name": "actual-browser-workflow",
+      "path_in_artifact": "server.log"
+    },
+    {
+      "path": "evidence/ci/46336847062/actual-browser-workflow/trace.zip",
+      "bytes": 7857720,
+      "sha256": "a27d074ea76b7d20b335adbf69632ea7b2191101c7b1c409ace2b060a3b3cf96",
+      "artifact_name": "actual-browser-workflow",
+      "path_in_artifact": "trace.zip"
+    },
+    {
+      "path": "evidence/ci/46336847062/actual-browser-workflow/video/a0069e1f0bb33d775915d33f6923245c.webm",
+      "bytes": 1132240,
+      "sha256": "19a3b3309457ec3c7c42df6ef6935adbb61207a58f86e011a0947092bc999569",
+      "artifact_name": "actual-browser-workflow",
+      "path_in_artifact": "video/a0069e1f0bb33d775915d33f6923245c.webm"
+    }
+  ],
+  "run_metadata": {
+    "path": "evidence/ci/46336847062/run.json",
+    "bytes": 13272,
+    "sha256": "1eeb330ccbc6c69da95c91375eefc1109f81291ad1da06e085d1196296ca85da"
+  },
+  "derived_files": [
+    {
+      "path": "evidence/ci/46336847062/browser-workflow.mp4",
+      "bytes": 1159334,
+      "sha256": "b8be2057f7becc39cc66acdaf456a652d35c8cf9c2fe8abacd6b73cac7d84691"
+    },
+    {
+      "path": "evidence/ci/46336847062/video-conversion.json",
+      "bytes": 10913,
+      "sha256": "1b753af07aea78227bbc492f062d29aba29a452ab489e3bbe23dece70434828e"
+    },
+    {
+      "path": "evidence/ci/46336847062/retention-verification.json",
+      "bytes": 3062,
+      "sha256": "f1e0ad6e2d48558697813f3be58fddc4b71d2001c0fdf3d22a18a6428a6b0528"
+    }
+  ]
+}

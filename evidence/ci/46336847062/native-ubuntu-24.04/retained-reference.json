@@ -1,0 +1,163 @@
+{
+  "method": "Independent stdlib raw-source, CSV, native SQLite and input-change reconciliation; no simulation-package helpers imported",
+  "verifier_sha256": "548cd0821c86a0adda4675c635ef54b3fb94df3715ef48707d435ba1456bf46d",
+  "results": [
+    {
+      "run_id": "511b34732c82648dc2f3a9764dba58642501dc5f742b5614753cc0d9d893eee2",
+      "passed": true,
+      "hours": 8760,
+      "series": 42,
+      "numeric_values_checked": 832200,
+      "conditioned_area_m2": 511.15740000000005,
+      "conservation_max_abs_j": {
+        "Electricity": 1.4901161193847656e-08,
+        "NaturalGas": 2.9802322387695312e-08
+      },
+      "totals_kwh": {
+        "Cooling:Electricity": 854.9813581438308,
+        "Electricity:Facility": 63842.94473913331,
+        "ExteriorLights:Electricity": 10029.565,
+        "Fans:Electricity": 12113.900158405298,
+        "Heating:Electricity": 0.0,
+        "Heating:NaturalGas": 26027.05388212196,
+        "InteriorEquipment:Electricity": 24678.740610888002,
+        "InteriorLights:Electricity": 16165.7576116608,
+        "NaturalGas:Facility": 29250.89739774473,
+        "Pumps:Electricity": 3.5376923076923084e-08,
+        "WaterSystems:NaturalGas": 3223.8435156227715
+      },
+      "native_warnings": 2,
+      "source_month_years": [
+        2000,
+        2003,
+        2007,
+        2008,
+        2012,
+        2013,
+        2016,
+        2019,
+        2020
+      ],
+      "download_json_compared": false,
+      "download_csv_compared": false
+    },
+    {
+      "run_id": "d6382eb631813d537898c43d9c8df8e79a8bdbb790d664a528f378c3c55ba083",
+      "passed": true,
+      "hours": 8760,
+      "series": 42,
+      "numeric_values_checked": 832200,
+      "conditioned_area_m2": 511.15740000000005,
+      "conservation_max_abs_j": {
+        "Electricity": 1.4901161193847656e-08,
+        "NaturalGas": 2.9802322387695312e-08
+      },
+      "totals_kwh": {
+        "Cooling:Electricity": 794.8493937666051,
+        "Electricity:Facility": 58635.94214856014,
+        "ExteriorLights:Electricity": 10029.565,
+        "Fans:Electricity": 11008.468935124554,
+        "Heating:Electricity": 0.0,
+        "Heating:NaturalGas": 25272.550196898956,
+        "InteriorEquipment:Electricity": 24678.740610888002,
+        "InteriorLights:Electricity": 12124.318208745603,
+        "NaturalGas:Facility": 28496.39224339715,
+        "Pumps:Electricity": 3.5376923076923084e-08,
+        "WaterSystems:NaturalGas": 3223.8420464981946
+      },
+      "native_warnings": 2,
+      "source_month_years": [
+        2000,
+        2003,
+        2007,
+        2008,
+        2012,
+        2013,
+        2016,
+        2019,
+        2020
+      ],
+      "download_json_compared": false,
+      "download_csv_compared": false
+    },
+    {
+      "run_id": "d18bf0aae8cb10d2880b5268f657633b37d0978b8d540e4050f342c447288d20",
+      "passed": true,
+      "hours": 8760,
+      "series": 42,
+      "numeric_values_checked": 832200,
+      "conditioned_area_m2": 511.15740000000005,
+      "conservation_max_abs_j": {
+        "Electricity": 2.2351741790771484e-08,
+        "NaturalGas": 2.9802322387695312e-08
+      },
+      "totals_kwh": {
+        "Cooling:Electricity": 867.94330341283,
+        "Electricity:Facility": 63652.15840774719,
+        "ExteriorLights:Electricity": 10029.565,
+        "Fans:Electricity": 11910.151881750176,
+        "Heating:Electricity": 0.0,
+        "Heating:NaturalGas": 23309.16406603132,
+        "InteriorEquipment:Electricity": 24678.740610888002,
+        "InteriorLights:Electricity": 16165.7576116608,
+        "NaturalGas:Facility": 26533.005497700196,
+        "Pumps:Electricity": 3.5376923076923084e-08,
+        "WaterSystems:NaturalGas": 3223.8414316688763
+      },
+      "native_warnings": 2,
+      "source_month_years": [
+        2000,
+        2003,
+        2007,
+        2008,
+        2012,
+        2013,
+        2016,
+        2019,
+        2020
+      ],
+      "download_json_compared": false,
+      "download_csv_compared": false
+    },
+    {
+      "run_id": "3d3bde0f78cb6fd5a7b6c5515c75468e32692f10a1f3194186e87ed6b4308ec1",
+      "passed": true,
+      "hours": 8760,
+      "series": 42,
+      "numeric_values_checked": 832200,
+      "conditioned_area_m2": 511.15740000000005,
+      "conservation_max_abs_j": {
+        "Electricity": 1.4901161193847656e-08,
+        "NaturalGas": 2.9802322387695312e-08
+      },
+      "totals_kwh": {
+        "Cooling:Electricity": 781.7763046233565,
+        "Electricity:Facility": 58994.7881032483,
+        "ExteriorLights:Electricity": 10029.565,
+        "Fans:Electricity": 11380.387978955958,
+        "Heating:Electricity": 0.0,
+        "Heating:NaturalGas": 27948.87791889199,
+        "InteriorEquipment:Electricity": 24678.740610888002,
+        "InteriorLights:Electricity": 12124.318208745603,
+        "NaturalGas:Facility": 31172.721698121302,
+        "Pumps:Electricity": 3.5376923076923084e-08,
+        "WaterSystems:NaturalGas": 3223.8437792293093
+      },
+      "native_warnings": 2,
+      "source_month_years": [
+        2000,
+        2003,
+        2007,
+        2008,
+        2012,
+        2013,
+        2016,
+        2019,
+        2020
+      ],
+      "download_json_compared": false,
+      "download_csv_compared": false
+    }
+  ],
+  "limits": "Accounting/provenance verification, not an independent physics simulation or measured energy-savings validation."
+}

@@ -1,4 +1,5 @@
 * text=auto eol=lf
+evidence/ci/** -text -whitespace
 sources/** -text -whitespace
 data/** -text -whitespace
 web/fonts/** -text -whitespace

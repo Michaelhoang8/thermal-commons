@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": [
+    "native scenario, calendar-only difference and keyboard hour selection",
+    "real native execution and independently reconciled JSON/CSV downloads",
+    "idempotent reuse and cancellation preserving accepted selection",
+    "mobile layout and real preserved Poisson worker comparison"
+  ],
+  "browser": "Chromium / Playwright 1.58.0"
+}

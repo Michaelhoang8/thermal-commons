@@ -1,0 +1,46 @@
+{
+  "method": "Independent stdlib raw-source, CSV, native SQLite and input-change reconciliation; no simulation-package helpers imported",
+  "verifier_sha256": "548cd0821c86a0adda4675c635ef54b3fb94df3715ef48707d435ba1456bf46d",
+  "results": [
+    {
+      "run_id": "511b34732c82648dc2f3a9764dba58642501dc5f742b5614753cc0d9d893eee2",
+      "passed": true,
+      "hours": 8760,
+      "series": 42,
+      "numeric_values_checked": 832200,
+      "conditioned_area_m2": 511.15740000000005,
+      "conservation_max_abs_j": {
+        "Electricity": 2.2351741790771484e-08,
+        "NaturalGas": 2.9802322387695312e-08
+      },
+      "totals_kwh": {
+        "Cooling:Electricity": 854.9817126325348,
+        "Electricity:Facility": 63842.9451248584,
+        "ExteriorLights:Electricity": 10029.565,
+        "Fans:Electricity": 12113.900189641688,
+        "Heating:Electricity": 0.0,
+        "Heating:NaturalGas": 26027.057763335153,
+        "InteriorEquipment:Electricity": 24678.740610888002,
+        "InteriorLights:Electricity": 16165.7576116608,
+        "NaturalGas:Facility": 29250.901278957925,
+        "Pumps:Electricity": 3.5376923076923084e-08,
+        "WaterSystems:NaturalGas": 3223.8435156227715
+      },
+      "native_warnings": 2,
+      "source_month_years": [
+        2000,
+        2003,
+        2007,
+        2008,
+        2012,
+        2013,
+        2016,
+        2019,
+        2020
+      ],
+      "download_json_compared": false,
+      "download_csv_compared": false
+    }
+  ],
+  "limits": "Accounting/provenance verification, not an independent physics simulation or measured energy-savings validation."
+}

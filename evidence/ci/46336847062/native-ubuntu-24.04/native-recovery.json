@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "scope": "Actual local native EnergyPlus and real owned-process lifecycle; authored invalid-input and cancellation fixtures",
+  "implementation": {
+    "thermal/contracts.py": "f57da66b59c4011dacd58bedc7be1f24ed5e6f6ef2eedad7ca4baeb6660b2c13",
+    "thermal/model.py": "10e4fecbde2c6bdba940adb76de899846641fca75916d06779b832646f279c9a",
+    "thermal/report.py": "995ba78eb69e670c0f440dc2a931f0eca5a0e65a5d457d3549d4c13abcfa9b6d",
+    "thermal/engine.py": "a4dd4920b564a90f3e1459bc82dd93bbf5240f4ac6e23e55bfedecc6c7546f3d",
+    "thermal/cli.py": "e1fad59f4ae15db3e0d411c6311a168ce3710d8f6d911c189c8af797e29fe2e8"
+  },
+  "tool": {
+    "version": "26.2.0",
+    "url": "https://github.com/NatLabRockies/EnergyPlus/releases/download/v26.2.0/EnergyPlus-26.2.0-4bd7a1f26f-Linux-Ubuntu24.04-x86_64.tar.gz",
+    "archive_sha256": "b848da8236482a2171a67d7eab00c82162105b653ffab3ae3b6c2217c433a8a1",
+    "archive_bytes": 242428036,
+    "executable_sha256": "f1df91915615862167098c56834a8c84f549052a21766ad9faa91303af9236e8",
+    "native_files": {
+      "Energy+.idd": "9d622d72ce2375e3bc5ac14b9e129479b003bf8a59d4838c83a2c4989f1f74f3",
+      "Energy+.schema.epJSON": "e2062595d6245c76092c1047e778603e85ee043009582d05d8c67a7c850cb782",
+      "energyplus": "f1df91915615862167098c56834a8c84f549052a21766ad9faa91303af9236e8",
+      "libenergyplusapi.so": "e6f066ee4b7055876943ecd341d7845e612429b528c2c9fbe46aff485552b443",
+      "libenergyplusapi.so.26.2.0": "e6f066ee4b7055876943ecd341d7845e612429b528c2c9fbe46aff485552b443",
+      "libpython3.12.so.1.0": "29adb6c77737dbe989a58d041766d998f93898dcc6eefecb057a5eb22234261e"
+    }
+  },
+  "checks": [
+    {
+      "check": "actual native invalid-model failure",
+      "passed": true,
+      "fixture": "Authored empty epJSON, not publisher source"
+    },
+    {
+      "check": "cancel actual native process before acceptance",
+      "passed": true,
+      "native_pid": 2366,
+      "accepted_runs_unchanged": 4
+    },
+    {
+      "check": "new actual run after cancellation and exact idempotent reuse",
+      "passed": true,
+      "run_id": "aef02dd1e6030a8d7be4a481da5bbf94c3e39f5ff48c4ce06ee1218b60958686",
+      "accepted_runs": 5
+    },
+    {
+      "check": "abrupt HTTP-service-equivalent owner death closes private pipe and reaps native child",
+      "passed": true,
+      "owner_pid": 2373,
+      "worker_pid": 2375,
+      "native_pid": 2377,
+      "accepted_new_runs": 0
+    }
+  ]
+}

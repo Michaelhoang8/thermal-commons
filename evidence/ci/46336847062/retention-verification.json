@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "verified_at_utc": "2026-11-30T01:53:51.616426+00:00",
+  "scope": "Independent local inspection of retained hosted artifacts and exact current source bindings. Does not rerun EnergyPlus or a full raw CSV/SQLite oracle because those hosted raw files were not uploaded.",
+  "native_artifacts": [
+    {
+      "artifact": "native-ubuntu-24.04",
+      "run_id": "90a8607046deb652a2064b0e98fe8eebb0ec1a81ee990be6a464a69055f12910",
+      "available_report_and_diagnostics_match_native_manifest": true,
+      "implementation_and_original_source_bindings_current": true,
+      "hourly_series": 42,
+      "hours_per_series": 8760,
+      "report_totals_recomputed": {
+        "Cooling:Electricity": 854.981708645079,
+        "Electricity:Facility": 63842.94510508924,
+        "ExteriorLights:Electricity": 10029.565,
+        "Fans:Electricity": 12113.90017385998,
+        "Heating:Electricity": 0.0,
+        "Heating:NaturalGas": 26027.058091408268,
+        "InteriorEquipment:Electricity": 24678.740610888002,
+        "InteriorLights:Electricity": 16165.7576116608,
+        "NaturalGas:Facility": 29250.90160703104,
+        "Pumps:Electricity": 3.5376923076923084e-08,
+        "WaterSystems:NaturalGas": 3223.8435156227683
+      },
+      "original_fresh_oracle_checks": 832200,
+      "original_retained_oracle_checks": 3328800,
+      "original_recovery_checks": 4,
+      "raw_csv_sqlite_not_in_uploaded_artifact": true
+    },
+    {
+      "artifact": "native-windows-2022",
+      "run_id": "511b34732c82648dc2f3a9764dba58642501dc5f742b5614753cc0d9d893eee2",
+      "available_report_and_diagnostics_match_native_manifest": true,
+      "implementation_and_original_source_bindings_current": true,
+      "hourly_series": 42,
+      "hours_per_series": 8760,
+      "report_totals_recomputed": {
+        "Cooling:Electricity": 854.9817126325348,
+        "Electricity:Facility": 63842.9451248584,
+        "ExteriorLights:Electricity": 10029.565,
+        "Fans:Electricity": 12113.900189641688,
+        "Heating:Electricity": 0.0,
+        "Heating:NaturalGas": 26027.057763335153,
+        "InteriorEquipment:Electricity": 24678.740610888002,
+        "InteriorLights:Electricity": 16165.7576116608,
+        "NaturalGas:Facility": 29250.901278957925,
+        "Pumps:Electricity": 3.5376923076923084e-08,
+        "WaterSystems:NaturalGas": 3223.8435156227715
+      },
+      "original_fresh_oracle_checks": 832200,
+      "original_retained_oracle_checks": 3328800,
+      "original_recovery_checks": 4,
+      "raw_csv_sqlite_not_in_uploaded_artifact": true
+    }
+  ],
+  "browser_original_checks": [
+    "native scenario, calendar-only difference and keyboard hour selection",
+    "real native execution and independently reconciled JSON/CSV downloads",
+    "idempotent reuse and cancellation preserving accepted selection",
+    "mobile layout and real preserved Poisson worker comparison"
+  ],
+  "browser_original_download_oracle_numeric_checks": 832200,
+  "video_transcode_timing_verified": true
+}

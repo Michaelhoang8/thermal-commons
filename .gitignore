@@ -2,5 +2,6 @@ __pycache__/
 *.pyc
 .env
 node_modules/
+!evidence/ci/**
 .runtime/
 .ruff_cache/

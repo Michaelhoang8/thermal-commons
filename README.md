@@ -56,7 +56,7 @@ The last command requires the simulator. The independent verifier imports no app
 
 Python tests cover strict contracts, corrupted/truncated outputs, meter units, immutable artifacts, deadlines, cancellation and actual HTTP/legacy boundaries. The original 11 numerical JavaScript tests remain intact. Real native recovery evidence covers invalid-model failure, active-process cancellation, successful subsequent execution, idempotent reuse and abrupt owner death. [Validation](docs/VALIDATION.md) distinguishes executed checks, peer-review scope and hosted browser evidence.
 
-CI runs offline retained-data checks plus a fresh native run and recovery drill on Windows and Ubuntu. Its separate pinned Chromium workflow exercises real native execution, cache reuse, cancellation, independently verified downloads, mobile layout and the legacy worker, retaining screenshots, video and trace. Hosted success is only claimed after a workflow actually completes.
+CI runs offline retained-data checks plus a fresh native run and recovery drill on Windows and Ubuntu. Its separate pinned Chromium workflow exercises real native execution, cache reuse, cancellation, independently verified downloads, mobile layout and the legacy worker. All three jobs passed in [run 46336847062](https://github.com/Michaelhoang8/thermal-commons/actions/runs/46336847062). [Hosted evidence](docs/CI.md) retains the original reports, screenshots, video and trace, including explicit limits on raw native files not uploaded by CI.
 
 ## Job and sources
 
@@ -67,6 +67,8 @@ The weather is **NRCan CWEC 2023, Calgary International A, station 3031092**, pr
 [Provenance](docs/PROVENANCE.md) · [Source manifest](sources/manifest.json) · [Architecture](docs/ARCHITECTURE.md) · [Original solver documentation](docs/LEGACY.md)
 
 ## Running-workflow screenshots
+
+[Watch the actual hosted workflow recording](evidence/ci/46336847062/browser-workflow.mp4) · [Hosted calendar PNG](evidence/ci/46336847062/actual-browser-workflow/calendar.png) · [Hosted mobile PNG](evidence/ci/46336847062/actual-browser-workflow/mobile.png)
 
 These are actual local browser captures. The custom scenario uses lighting factor **0.82** and infiltration factor **0.71**. Its downloaded JSON, all 8,760 CSV rows and every native archive member independently match the immutable accepted result. The later **0.83 / 0.71** attempt was cancelled without replacing that result.
 

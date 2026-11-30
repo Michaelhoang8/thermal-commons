@@ -8,7 +8,7 @@ The local suite currently has 24 Python tests, including the preserved original 
 
 `evidence/native-recovery.json` records real native invalid-input failure, cancellation after the owned native PID appeared, successful subsequent annual execution/cache reuse, and abrupt owner-process death. The owner-loss case verifies both analytical-worker and native-child exit and absence of newly accepted results. The invalid empty model and cancellation circumstances are deliberate test fixtures.
 
-The GitHub workflow runs offline retained-data verification and fresh native qualification on Ubuntu 24.04 and Windows 2022. Its browser job uses pinned Playwright 1.58.0 and retains video, screenshots and a trace. Hosted execution is not claimed until a specific workflow run succeeds. Local browser evidence is captured separately by the parent CUA review session.
+The GitHub workflow runs offline retained-data verification and fresh native qualification on Ubuntu 24.04 and Windows 2022. Its browser job uses pinned Playwright 1.58.0 and retains video, screenshots and a trace. All three jobs passed in run 46336847062; [hosted evidence and retention limits](CI.md) distinguish the original CI oracle execution from local checks on the smaller uploaded artifact subset. Local browser evidence is captured separately by the parent CUA review session.
 
 Final source/test hashes, executed command outcomes, peer-review scope and actual screenshots/download checks are recorded in the evidence inventory and review records when delivery is frozen.
 
