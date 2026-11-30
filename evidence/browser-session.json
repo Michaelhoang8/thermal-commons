@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "scope": "Actual parent-operated local browser actions and observations, paired with separately executed read-only verification. This file does not claim that the independent verifier operated the browser.",
+  "base_url": "http://127.0.0.1:8920",
+  "accepted_run_id": "c97269031145b33250884e733e005be9a3820d24de6cf8e97218c5ee973ca305",
+  "accepted_parameters": {
+    "lighting": 0.82,
+    "infiltration": 0.71
+  },
+  "native_observation": {
+    "elapsed_seconds": 9.28,
+    "peak_working_set_mib_displayed": 274,
+    "exit_code": 0,
+    "scope": "Observed on this local machine, not a cross-hardware benchmark."
+  },
+  "annual_display": {
+    "electricity_kwh": 60096.3,
+    "natural_gas_kwh": 28666.1
+  },
+  "actual_workflows": [
+    "Selected retained scenarios and inspected a calendar-only difference against baseline.",
+    "Executed new factors 0.82 / 0.71 to accepted completion and downloaded scenario JSON, hourly CSV and native archive through actual UI links.",
+    "Repeated identical accepted parameters: visible reuse notice and no new simulation job.",
+    "Ran 0.83 / 0.71 then cancelled; terminal status states accepted runs retained and the prior JSON link stayed unchanged.",
+    "Moved to winter day 15 (January 16), then six ArrowDown presses from hour ending 01:00 to 07:00; inspected absolute model values separately from EPW endpoint weather.",
+    "Inspected source, building and native-diagnostic drawers.",
+    "Checked mobile calendar and full-width simulation dialog: inputs remained inside the dialog; client width equals scroll width 375.",
+    "Loaded preserved legacy solver and compared Jacobi, Gauss-Seidel and SOR to convergence."
+  ],
+  "legacy_observations": {
+    "jacobi": {
+      "iterations": 459,
+      "residual_displayed": "9.953e-4"
+    },
+    "gauss_seidel": {
+      "iterations": 461,
+      "residual_displayed": "9.989e-4"
+    },
+    "sor": {
+      "iterations": 122,
+      "residual_displayed": "9.348e-4"
+    },
+    "timing_note": "Final browser displayed 8.3 ms for its local observation; not a benchmark.",
+    "dark_chart_and_table_reviewed": true,
+    "header_text_rgb": [
+      196,
+      195,
+      188
+    ],
+    "chart_background_rgb": [
+      30,
+      33,
+      35
+    ]
+  },
+  "presentation": {
+    "fonts": "Bundled Gabarito loaded; Recursive provides numeric and legacy chart typography.",
+    "mobile_client_width": 375,
+    "mobile_scroll_width": 375,
+    "dialog_bounds_x": [
+      0,
+      375
+    ],
+    "input_bounds_x": [
+      [
+        20,
+        172
+      ],
+      [
+        188,
+        341
+      ]
+    ],
+    "reported_desktop_console_errors": 0,
+    "reported_mobile_console_errors": 0,
+    "reported_legacy_console_errors": 0
+  },
+  "resolved_review_findings": [
+    "Clarified that the difference toggle applies only to the calendar and that hourly energy is kWh per interval.",
+    "Scoped legacy CSS replaces the inherited white convergence chart, muted brown text and low-contrast curves; final legacy capture follows this correction."
+  ],
+  "source_sha256": {
+    "web/index.html": "9cbd184202a9fb93f767ee9c16aab25f723ceffe6831c520ec03ea756028f8c9",
+    "web/app.js": "5369949c3b3d0441d5758b4a3707795e4f70004f783bdc3b5599bddfd7c6f983",
+    "web/style.css": "1ce33d8f8ae9468a5fa45e2e5eec9a1ab45f4b0e4f0783fd1a5a8a577c63162d",
+    "web/legacy-theme.css": "06e640860361a45397ffbcd2f79c421ae32ee6a3c61f7347d8591c61f59870a1",
+    "app.js": "a6830dc6f8347b6b6d68581db6a55f94c962a7a73f13885012eaa6cc1a0222cb",
+    "core.js": "d41b2f25781ed0a439ab51b66494bffe6b879cc3af40a72874834da5b3c3454a",
+    "worker.js": "b509aa7c6d6f40e03177574d63805df868d876001235f73d41593fcfab82684a",
+    "thermal/server.py": "4b87949110a1652e25f7e424848165624bb6b929a4be999f71fdaf29098762e0",
+    "thermal/service.py": "8f5a27f9e730672470cf46de6195920bf3aa98cf5f03bb5a249053e9c1897543"
+  },
+  "downloads": [
+    {
+      "path": "evidence/browser-scenario.json",
+      "bytes": 4195842,
+      "sha256": "471c988ff097fad40c27438bdf14a2e30fe2e2f3a88521e6645ae2809b90d1c0"
+    },
+    {
+      "path": "evidence/browser-hourly.csv",
+      "bytes": 4161165,
+      "sha256": "7df22f63ba9417441eb1e42565ffef8edf1c53fd817519409fa51d00f9127f85"
+    },
+    {
+      "path": "evidence/browser-native.zip",
+      "bytes": 6587428,
+      "sha256": "f43c95a84e05d6c7c690eecd0dfd3041ee943a83b627c7cf2d50713175a06429"
+    }
+  ],
+  "independent_verification": [
+    {
+      "path": "evidence/browser-download-verification.json",
+      "bytes": 1663,
+      "sha256": "97fd537f326a83a53432dbe29a34547bba5e22678a35fa9bf6a1617f60d1610d"
+    },
+    {
+      "path": "evidence/browser-native-verification.json",
+      "bytes": 680,
+      "sha256": "88a997fd0b4868f8f2d0b3fb3b4e376e6049c22e6965d0f30ad41711a9203336"
+    },
+    {
+      "path": "evidence/browser-cancellation-verification.json",
+      "bytes": 1890,
+      "sha256": "f691680b362c4fa88f3676f588d93b29da4798add0fcf6f2038dbad669c93f9e"
+    }
+  ],
+  "screenshot_manifest": {
+    "path": "docs/screenshots/manifest.json",
+    "bytes": 6171,
+    "sha256": "d4ae84c6cb759b5fc20f4eaa6cfceaa5b51e0a2ec57d14625b528e28c0f85f1b"
+  },
+  "limits": [
+    "Model accounting and UI observations do not establish building physics accuracy or real measured savings.",
+    "Process cancellation verification is a post-action inspection; it does not claim power-loss durability.",
+    "No blanket accessibility conformance is inferred from responsive layout or keyboard checks."
+  ]
+}

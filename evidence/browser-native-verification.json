@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "run_id": "c97269031145b33250884e733e005be9a3820d24de6cf8e97218c5ee973ca305",
+  "zip_sha256": "f43c95a84e05d6c7c690eecd0dfd3041ee943a83b627c7cf2d50713175a06429",
+  "zip_bytes": 6587428,
+  "exact_members": 12,
+  "native_and_report_bytes_equal_accepted_folder": true,
+  "completed_job_id": "95f46d08282049fcb8236151e15bc63e",
+  "accepted_identity_matches_job": true,
+  "parameters": {
+    "infiltration": 0.71,
+    "lighting": 0.82
+  },
+  "verifier_sha256": "ae3d19201a32e1bd70af578aafffa0635fcb9fc57f19319c11c117f2dc21306f",
+  "scope": "Read-only exact UI ZIP and immutable accepted-folder/job receipt reconciliation; no live API mutation."
+}

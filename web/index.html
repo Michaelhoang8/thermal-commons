@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Thermal Commons</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="wordmark" href="/">Thermal Commons<span>Building simulation</span></a
+      ><label class="run-label"
+        >Accepted scenario<select id="run" disabled aria-label="Accepted scenario"></select></label
+      ><button id="open-panel" disabled>Simulation &amp; assumptions</button>
+    </header>
+    <main>
+      <section class="study-title">
+        <div>
+          <p class="eyebrow">CALGARY · CWEC TYPICAL YEAR</p>
+          <h1>Hourly energy</h1>
+        </div>
+        <div class="study-context">
+          <span>DOE Small Office · <b id="area">511.16</b> m²</span
+          ><span>Reference model · modeled outcomes</span>
+        </div>
+      </section>
+      <div id="notice" role="status" aria-live="polite">Loading verified simulation…</div>
+      <section class="calendar-shell" aria-label="Annual hourly energy calendar">
+        <div class="calendar-tools">
+          <label
+            >Hourly field<select id="metric" disabled>
+              <option value="Heating:NaturalGas">Space heating · natural gas</option>
+              <option value="Cooling:Electricity">Space cooling · electricity</option>
+              <option value="Electricity:Facility">Facility electricity</option>
+              <option value="NaturalGas:Facility">Facility natural gas</option>
+              <option value="CORE_ZN:Zone Mean Air Temperature">Core zone air temperature</option>
+            </select></label
+          ><label class="toggle"
+            ><input id="difference" type="checkbox" disabled /> Calendar difference from
+            baseline</label
+          >
+          <div class="legend">
+            <span id="scale-min">0</span><i id="gradient"></i><span id="scale-max">…</span
+            ><span id="unit">kWh</span>
+          </div>
+        </div>
+        <div class="month-axis" id="months" aria-hidden="true"></div>
+        <div class="heat-wrap">
+          <div class="hour-axis" aria-hidden="true">
+            <span>00</span><span>06</span><span>12</span><span>18</span><span>24</span>
+          </div>
+          <canvas
+            id="calendar"
+            tabindex="0"
+            role="img"
+            aria-label="Hourly calendar. Click an hour, or use the arrow keys to inspect adjacent hours."
+          ></canvas>
+        </div>
+        <div class="calendar-foot">
+          <span>365 days · 8,760 hourly intervals</span
+          ><span>Fixed UTC−07 · no daylight saving</span
+          ><button id="show-weather">Weather source</button>
+        </div>
+      </section>
+      <div class="annual-row">
+        <span>Annual electricity <strong id="electric-total">—</strong> kWh</span
+        ><span>Annual natural gas <strong id="gas-total">—</strong> kWh</span
+        ><span>Native diagnostics <button id="warnings">—</button></span
+        ><span id="comparison-note"></span>
+      </div>
+      <section class="detail-grid">
+        <div class="day-section">
+          <div class="section-head">
+            <h2 id="day-title">January 1</h2>
+            <label
+              >Day<input
+                id="day"
+                type="range"
+                min="0"
+                max="364"
+                value="0"
+                aria-label="Day of model year"
+            /></label>
+          </div>
+          <svg
+            id="day-profile"
+            viewBox="0 0 760 190"
+            role="img"
+            aria-label="Selected day hourly energy"
+          ></svg>
+          <div class="profile-key">
+            <span class="gas-key">Natural gas</span><span class="electric-key">Electricity</span
+            ><span>kWh in each hour</span>
+          </div>
+        </div>
+        <div class="hour-section">
+          <div class="section-head">
+            <h2 id="hour-title">Hour ending 01:00</h2>
+            <span id="source-year"></span>
+          </div>
+          <dl id="hour-values"></dl>
+          <button id="open-building">Inspect building &amp; zones</button>
+        </div>
+      </section>
+      <footer>
+        <span id="run-hash">Accepted run —</span>
+        <nav>
+          <a id="download-json" href="#">Scenario JSON</a
+          ><a id="download-csv" href="#">Hourly CSV</a
+          ><a id="download-native" href="#">Native evidence</a
+          ><a href="/legacy/">Poisson field solver</a>
+        </nav>
+      </footer>
+    </main>
+    <dialog id="panel" aria-labelledby="panel-title">
+      <div class="panel-head">
+        <h2 id="panel-title">Simulation</h2>
+        <button id="close-panel" aria-label="Close simulation panel">Close</button>
+      </div>
+      <div class="panel-tabs" role="tablist" aria-label="Simulation views">
+        <button data-tab="scenario" role="tab" aria-selected="true">Scenario</button
+        ><button data-tab="building" role="tab" aria-selected="false">Building</button
+        ><button data-tab="source" role="tab" aria-selected="false">Source</button
+        ><button data-tab="diagnostics" role="tab" aria-selected="false">Diagnostics</button>
+      </div>
+      <section id="tab-scenario" class="panel-view">
+        <p>
+          Lighting and infiltration changes apply to the five conditioned zones. The attic and
+          schedules remain fixed.
+        </p>
+        <form id="scenario-form">
+          <label
+            >Lighting factor<input
+              id="lighting"
+              name="lighting"
+              type="number"
+              min="0.4"
+              max="1.2"
+              step="0.01"
+              value="0.75"
+              required /></label
+          ><label
+            >Infiltration factor<input
+              id="infiltration"
+              name="infiltration"
+              type="number"
+              min="0.3"
+              max="1.2"
+              step="0.01"
+              value="0.6"
+              required
+          /></label>
+          <div class="preset-row">
+            <button type="button" data-preset="baseline">Baseline</button
+            ><button type="button" data-preset="lighting">Lighting</button
+            ><button type="button" data-preset="envelope">Infiltration</button
+            ><button type="button" data-preset="combined">Combined</button>
+          </div>
+          <div class="run-actions">
+            <button class="primary" id="submit" type="submit">Run scenario</button
+            ><button id="cancel" type="button" disabled>Cancel simulation</button>
+          </div>
+        </form>
+        <p id="job-status" role="status">Accepted runs remain available while a simulation runs.</p>
+        <h3>Comparison contract</h3>
+        <p>
+          Every scenario is autosized using the same Calgary design days. Equipment sizes may
+          change. This is a design comparison, not a prediction of savings from an installed
+          retrofit.
+        </p>
+        <div id="history"></div>
+      </section>
+      <section id="tab-building" class="panel-view" hidden>
+        <svg
+          id="building"
+          viewBox="0 0 440 310"
+          role="img"
+          aria-label="Conditioned floor zones from the reference model geometry"
+        ></svg>
+        <div id="zone-list"></div>
+        <h3>Common assumptions</h3>
+        <ul>
+          <li>
+            U.S. 2004 DOE reference office adapted to Calgary weather; no measured building
+            calibration.
+          </li>
+          <li>Reference fabric, schedules, gas furnace and DX cooling model retained.</li>
+          <li>Authored controls: 10°C compressor lockout and differential dry-bulb economizer.</li>
+          <li>Original under-slab temperatures retained as an explicit boundary assumption.</li>
+          <li>Sunday-start model year 2017; U.S. holidays and daylight-saving rules removed.</li>
+        </ul>
+        <details>
+          <summary>Autosized equipment</summary>
+          <div id="capacities"></div>
+        </details>
+      </section>
+      <section id="tab-source" class="panel-view" hidden>
+        <h3>NRCan CWEC 2023</h3>
+        <p>
+          The typical year joins twelve selected months from different years. Values near month
+          boundaries are smoothed by the publisher. These are not observations from one continuous
+          year.
+        </p>
+        <dl id="weather-source"></dl>
+        <p>
+          EPW endpoint temperatures differ from EnergyPlus hourly averages because the engine
+          interpolates weather at its six timesteps per hour.
+        </p>
+        <div class="source-links">
+          <a href="/source/weather.epw">Original EPW</a
+          ><a href="/source/design.ddy">Original design days</a
+          ><a href="/source/model.idf">Original DOE model</a>
+        </div>
+        <p>
+          <a href="https://open.canada.ca/data/en/dataset/55438acb-aa67-407a-9fdb-1cb21eb24e28"
+            >Government dataset and licence</a
+          >
+        </p>
+        <pre id="source-hash"></pre>
+      </section>
+      <section id="tab-diagnostics" class="panel-view" hidden>
+        <h3>Native execution &amp; reconciliation</h3>
+        <dl id="checks"></dl>
+        <p>
+          Successful execution and accounting checks do not establish physical accuracy.
+          Reference-model warnings remain part of the evidence.
+        </p>
+        <pre id="diagnostics"></pre>
+      </section>
+    </dialog>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

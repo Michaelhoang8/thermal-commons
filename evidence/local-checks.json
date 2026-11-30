@@ -1,0 +1,215 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "command": [
+        "ruff",
+        "check",
+        "thermal",
+        "scripts",
+        "tests/test_energy.py",
+        "serve.py"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.025680000020656735,
+      "log_sha256": "98733c3446b52dc3e6b6943142b19a142025d9727521f6abc3783a20e4b6d3c6"
+    },
+    {
+      "command": [
+        "ruff",
+        "format",
+        "--check",
+        "thermal",
+        "scripts",
+        "tests/test_energy.py",
+        "serve.py"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.018397499981801957,
+      "log_sha256": "b5800fa9eeeba28df5080f6c758eb1d4b6d739ecfb7bbdc1e2e591a7026e6be0"
+    },
+    {
+      "command": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "web/app.js",
+        "web/index.html",
+        "web/style.css",
+        "web/legacy-theme.css"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.2324490999453701,
+      "log_sha256": "6d83a3564f7f607a548332e41eaafbcd07cb5356c80db107b0460bd253c93ea0"
+    },
+    {
+      "command": [
+        "node",
+        "--test"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.15943750005681068,
+      "log_sha256": "df6e5069d574fd952a0e8876bc70fec7954b02704a4f96df73f31dc853787211"
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "web/app.js"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.03883129998575896,
+      "log_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.32892429997446,
+      "log_sha256": "fc0dfcc609804fe0e0d7b87d04dbfd566824ee3d2491544d6fdb6fa6bc0a9907"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/verify_reference.py"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.954141000052914,
+      "log_sha256": "effe02d9b2327f6abf99689764d984221056098c17ef1d431110615577bd27a9"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/drill_native.py"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 14.598628100007772,
+      "log_sha256": "48ce6e42df44a13b88f08b9c4d0da5aac81dbd1fa67f42a8688e375dad6d4416"
+    }
+  ],
+  "source_sha256_lf": {
+    "scripts/acquire_sources.py": "4345a9191dd578b0c6e652e0c5a463861e7661ebe4431bc7d4f5387efb85a1a0",
+    "scripts/bootstrap_energyplus.py": "8cb9dd868603f8db3cde916c3ca2f9089aeb0f836e46bcdcc1b1223276e39734",
+    "scripts/browser_checks.py": "7e7090db9d75f467214629a7d1c8de82239569612018ec52db5e67bfd36a5be6",
+    "scripts/build_examples.py": "b86f072570618f4d7e39dc7dff52275b425feaf608fa55a44522e93ea972f25e",
+    "scripts/convert_sources.py": "3a51b18d532e28ad193ea650cf59334d418fcaa9c4d48cbf0c829fff2abb7399",
+    "scripts/drill_native.py": "19997fa289406c9e627b35d7e5b2490d4f5c6a2c4cc7ad4ab0b4852c06923e1a",
+    "scripts/finalize_evidence.py": "e2ea9acd53448e451ad1698d25075ea39e64990da58fb587954d1fad77e6bbd1",
+    "scripts/validate.py": "cca2293cc1bfc3074c2599802b71994d76c0c89e22dd91168241bded7bee0cf6",
+    "scripts/verify_reference.py": "548cd0821c86a0adda4675c635ef54b3fb94df3715ef48707d435ba1456bf46d",
+    "serve.py": "319d51fc955dad778f3e917b0d1b1a565a7bbd148520f07ba54dc0112ee79a3d",
+    "tests/test_energy.py": "fa71e750fc2dc0d88953ffbee1236c3b701c3fea3f30acb70adce9a213b1f97a",
+    "thermal/__init__.py": "427ba3f8ab0cec0fea8c4a6293543ea8ec73386ae68320cea3ddec7b66bfc205",
+    "thermal/cli.py": "e1fad59f4ae15db3e0d411c6311a168ce3710d8f6d911c189c8af797e29fe2e8",
+    "thermal/contracts.py": "f57da66b59c4011dacd58bedc7be1f24ed5e6f6ef2eedad7ca4baeb6660b2c13",
+    "thermal/engine.py": "a4dd4920b564a90f3e1459bc82dd93bbf5240f4ac6e23e55bfedecc6c7546f3d",
+    "thermal/model.py": "10e4fecbde2c6bdba940adb76de899846641fca75916d06779b832646f279c9a",
+    "thermal/report.py": "995ba78eb69e670c0f440dc2a931f0eca5a0e65a5d457d3549d4c13abcfa9b6d",
+    "thermal/server.py": "4b87949110a1652e25f7e424848165624bb6b929a4be999f71fdaf29098762e0",
+    "thermal/service.py": "8f5a27f9e730672470cf46de6195920bf3aa98cf5f03bb5a249053e9c1897543",
+    "web/app.js": "5369949c3b3d0441d5758b4a3707795e4f70004f783bdc3b5599bddfd7c6f983",
+    "web/index.html": "9cbd184202a9fb93f767ee9c16aab25f723ceffe6831c520ec03ea756028f8c9",
+    "web/legacy-theme.css": "06e640860361a45397ffbcd2f79c421ae32ee6a3c61f7347d8591c61f59870a1",
+    "web/style.css": "1ce33d8f8ae9468a5fa45e2e5eec9a1ab45f4b0e4f0783fd1a5a8a577c63162d",
+    "scripts/verify_archive.py": "ae3d19201a32e1bd70af578aafffa0635fcb9fc57f19319c11c117f2dc21306f"
+  },
+  "browser_scope": "No local browser automation; parent CUA review and hosted Chromium evidence are recorded separately.",
+  "followups": [
+    {
+      "reason": "Add exact converted-source manifest and file binding to the independent verifier; numerical methods, native outputs and UI unchanged.",
+      "checks": [
+        {
+          "command": [
+            "ruff",
+            "check",
+            "scripts/verify_reference.py"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.024910999985877424,
+          "log_sha256": "98733c3446b52dc3e6b6943142b19a142025d9727521f6abc3783a20e4b6d3c6"
+        },
+        {
+          "command": [
+            "ruff",
+            "format",
+            "--check",
+            "scripts/verify_reference.py"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.020360699971206486,
+          "log_sha256": "929bb64066281b384004498c5db2e92f00fc029412ce6f0a20e21309dbc3f07a"
+        },
+        {
+          "command": [
+            "python",
+            "scripts/verify_reference.py"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 4.862785499950405,
+          "log_sha256": "effe02d9b2327f6abf99689764d984221056098c17ef1d431110615577bd27a9"
+        }
+      ]
+    },
+    {
+      "reason": "Add reproducible exact native archive/job checker and improve legacy chart/text colors. Native model, numerical engine and main UI unchanged.",
+      "checks": [
+        {
+          "command": [
+            "ruff",
+            "check",
+            "scripts/verify_archive.py"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.02339769998798147,
+          "log_sha256": "98733c3446b52dc3e6b6943142b19a142025d9727521f6abc3783a20e4b6d3c6"
+        },
+        {
+          "command": [
+            "ruff",
+            "format",
+            "--check",
+            "scripts/verify_archive.py"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.020967199990991503,
+          "log_sha256": "929bb64066281b384004498c5db2e92f00fc029412ce6f0a20e21309dbc3f07a"
+        },
+        {
+          "command": [
+            "node",
+            "node_modules/prettier/bin/prettier.cjs",
+            "--check",
+            "web/legacy-theme.css"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.10515950003173202,
+          "log_sha256": "6d83a3564f7f607a548332e41eaafbcd07cb5356c80db107b0460bd253c93ea0"
+        },
+        {
+          "command": [
+            "python",
+            "scripts/verify_archive.py",
+            ".runtime/review/accepted/c97269031145b33250884e733e005be9a3820d24de6cf8e97218c5ee973ca305",
+            "evidence/browser-native.zip",
+            "--jobs",
+            ".runtime/review/jobs",
+            "--output",
+            "evidence/browser-native-verification.json"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.13548190001165494,
+          "log_sha256": "3e3a7dee698600ac81836fa6d454975f3039bdad4a86234ecf66a01c7c41c3c2"
+        }
+      ]
+    }
+  ]
+}

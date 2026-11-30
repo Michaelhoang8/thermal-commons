@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "native_version": "26.2.0",
+  "native_archive_sha256": "15ab698803f459444ec3e97ee52ab9f99db93a583819c7821b17dfcd7b4461e7",
+  "native_executable_sha256": "71278a62c9c3871922b3f7ee28a3c7c9f658caa995a934fccb92e8f8965a3977",
+  "source_files": {
+    "model/SmallOffice.idf": "51915cfb9b6569d4bef230f9cc46de0585c745be05926363817185b4fe2af1a4",
+    "weather/Calgary.ddy": "c28701b1daed0330d890295063a0e7703bd59f3a3cf4d9e03a0164d345b078dc"
+  },
+  "design_wrapper": "Added minimal Building, GlobalGeometryRules and Version solely to satisfy the native converter's required objects. Only Site:Location and selected SizingPeriod:DesignDay objects enter modeled scenarios.",
+  "files": {
+    "reference.epJSON": {
+      "sha256": "83e384dcf4027741fa487abe04628f766beb83029bd69dceb9bd38efa0f4c2cd",
+      "bytes": 152496
+    },
+    "design.epJSON": {
+      "sha256": "8bd7d4cafd19b013d1f1e811a5e30ee4858de83bb6079545657790b5cd3df4f5",
+      "bytes": 81509
+    }
+  }
+}

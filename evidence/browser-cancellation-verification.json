@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "verified_at_utc": "2026-11-30T01:39:08.931403+00:00",
+  "scope": "Read-only immutable accepted-folder/job-ledger and OS process reconciliation after parent-operated UI run/retry/cancel; this verifier did not operate the browser.",
+  "job_count": 2,
+  "completed_job_id": "95f46d08282049fcb8236151e15bc63e",
+  "cancelled_job_id": "b2b41e87380c4914a2d1e695f4e6add5",
+  "accepted_custom_run_ids": [
+    "c97269031145b33250884e733e005be9a3820d24de6cf8e97218c5ee973ca305"
+  ],
+  "bundled_reference_runs": 4,
+  "cancelled_run_id": "15060c3ef46cc7931e9f41dbfeba81baa3aa468c8419258329f6b880dddb1932",
+  "cancelled_run_not_published": true,
+  "cancelled_native_pid": 17612,
+  "cancelled_native_pid_absent": true,
+  "no_thermal_cli_child_observed": true,
+  "same_parameters_retry_created_no_second_job": true,
+  "jobs": [
+    {
+      "id": "95f46d08282049fcb8236151e15bc63e",
+      "state": "completed",
+      "parameters": {
+        "infiltration": 0.71,
+        "lighting": 0.82
+      },
+      "run_id": "c97269031145b33250884e733e005be9a3820d24de6cf8e97218c5ee973ca305",
+      "created_at": 1796002333.666225,
+      "finished_at": 1796002346.9256394,
+      "receipt_sha256": "582d0881475be603861f8b982455862050399af7f8155a8d401be4d745b24d3e"
+    },
+    {
+      "id": "b2b41e87380c4914a2d1e695f4e6add5",
+      "state": "cancelled",
+      "parameters": {
+        "infiltration": 0.71,
+        "lighting": 0.83
+      },
+      "run_id": "15060c3ef46cc7931e9f41dbfeba81baa3aa468c8419258329f6b880dddb1932",
+      "created_at": 1796002578.5585446,
+      "finished_at": 1796002584.4937966,
+      "receipt_sha256": "e415a7cb3233959f4395080f3946e60f4f072b911240ebcf8e5d5e32469ecf70"
+    }
+  ],
+  "limits": "Process inspection is a post-cancellation observation, not evidence of kernel-level resource isolation or power-loss durability."
+}

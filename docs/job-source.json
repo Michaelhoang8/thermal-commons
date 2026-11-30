@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "employer": "Egis Group",
+  "title": "Energy Specialist - Buildings",
+  "job_id": "744000160910555",
+  "url": "https://jobs.smartrecruiters.com/EgisGroup/744000160910555",
+  "verified_at": "2026-11-30T00:55:51.367823+00:00",
+  "status": "expired: primary employer page explicitly says Sorry, this job has expired",
+  "seniority": "Experienced stretch reference; 5+ years of energy audits/building condition assessments, CEM or working toward it, P.Eng. or application qualifications. This project makes no credential claim.",
+  "location": "Toronto, Ontario, Canada (primary employer page footer explicitly states Toronto, ON, Canada; full-time)",
+  "publication_date": null,
+  "date_evidence": "Discovered in November 2026 employer job feed research. Exact original publication date not established.",
+  "primary_response_sha256": "145ca051d4415ad1f59bcad4aefaf99555c03c8e515a4b875851a977080cdec4",
+  "primary_response_bytes": 117297,
+  "raw_response_retained": false,
+  "responsibilities": [
+    "Whole-building and energy conservation measure simulation using EnergyPlus, eQuest or RETScreen.",
+    "Utility and BAS trend analysis, technical reports and measurement/verification plans.",
+    "Site audits and professional energy assessments."
+  ],
+  "project_mapping": [
+    "Actual local EnergyPlus annual model/scenario execution and explicit assumptions.",
+    "Independent hourly, meter and summary reconciliation with units and source provenance.",
+    "Comparison of modeled alternatives with diagnostic and reproducibility evidence."
+  ],
+  "not_demonstrated": [
+    "Field site audits",
+    "Measured utility/BAS data calibration",
+    "Professional certification",
+    "Verified real-building savings",
+    "Production measurement-and-verification work"
+  ]
+}

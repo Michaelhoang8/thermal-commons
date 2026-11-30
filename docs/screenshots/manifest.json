@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "capture_method": "Actual running local application captured through parent-operated Codex browser CUA; no generated or composited images.",
+  "base_url": "http://127.0.0.1:8920",
+  "review_completed_utc": "2026-11-30T01:43:43.801103+00:00",
+  "dimensions_scope": "Exact decoded raster dimensions. Desktop images are 1265 by 712 pixels; mobile is 375 by 812. Reported mobile client and scroll widths are both 375. These are not inferred outer-window dimensions.",
+  "source_scope": "All main-screen images use the frozen main UI source below. Final follow-up changed only the scoped legacy stylesheet for dark chart, curve and text contrast; legacy.jpg was recaptured after that change. Model, numerical core and native accepted outputs were unchanged.",
+  "source_sha256": {
+    "web/index.html": "9cbd184202a9fb93f767ee9c16aab25f723ceffe6831c520ec03ea756028f8c9",
+    "web/app.js": "5369949c3b3d0441d5758b4a3707795e4f70004f783bdc3b5599bddfd7c6f983",
+    "web/style.css": "1ce33d8f8ae9468a5fa45e2e5eec9a1ab45f4b0e4f0783fd1a5a8a577c63162d",
+    "web/legacy-theme.css": "06e640860361a45397ffbcd2f79c421ae32ee6a3c61f7347d8591c61f59870a1",
+    "app.js": "a6830dc6f8347b6b6d68581db6a55f94c962a7a73f13885012eaa6cc1a0222cb",
+    "core.js": "d41b2f25781ed0a439ab51b66494bffe6b879cc3af40a72874834da5b3c3454a",
+    "worker.js": "b509aa7c6d6f40e03177574d63805df868d876001235f73d41593fcfab82684a",
+    "thermal/server.py": "4b87949110a1652e25f7e424848165624bb6b929a4be999f71fdaf29098762e0",
+    "thermal/service.py": "8f5a27f9e730672470cf46de6195920bf3aa98cf5f03bb5a249053e9c1897543"
+  },
+  "images": [
+    {
+      "path": "docs/screenshots/calendar.jpg",
+      "bytes": 69650,
+      "sha256": "483be8a960df35dc37c8209c58ac82efc94d4e0279cbf7006f3bfbf4468eb8d3",
+      "raster_width": 1265,
+      "raster_height": 712,
+      "context": "Full-year hourly calendar in the running EnergyPlus workspace.",
+      "filesystem_last_modified_utc": "2026-11-30T01:31:59.797971+00:00",
+      "route": "/"
+    },
+    {
+      "path": "docs/screenshots/delta.jpg",
+      "bytes": 61174,
+      "sha256": "172236b872a9ce4776e86614eefcc62238706f5127bab2d31671224e5d932808",
+      "raster_width": 1265,
+      "raster_height": 712,
+      "context": "Calendar-only difference from the compatible baseline; absolute details remain separate.",
+      "filesystem_last_modified_utc": "2026-11-30T01:36:03.577069+00:00",
+      "route": "/"
+    },
+    {
+      "path": "docs/screenshots/selected-hour.jpg",
+      "bytes": 63492,
+      "sha256": "5b850c078bc07be91ea0f8f7bd6f045744f2399a0f87c93b808ff6608bdf5996",
+      "raster_width": 1265,
+      "raster_height": 712,
+      "context": "January 16, hour ending 07:00 selected using calendar keyboard arrows. Displayed delta -0.245 kWh, absolute heating 31.465 kWh, core 20.90 C, modeled outdoor mean -11.95 C, original EPW endpoint -12.2 C, selected source year 2003.",
+      "filesystem_last_modified_utc": "2026-11-30T01:36:10.371577+00:00",
+      "route": "/"
+    },
+    {
+      "path": "docs/screenshots/building.jpg",
+      "bytes": 41366,
+      "sha256": "582d9325778da9bea57dc4ba6b48c28d7efb7b18d53948219ab62929e3903847",
+      "raster_width": 1265,
+      "raster_height": 712,
+      "context": "Building drawer showing source-derived conditioned-zone floor geometry, assumptions and equipment sizing.",
+      "filesystem_last_modified_utc": "2026-11-30T01:32:44.390820+00:00",
+      "route": "/"
+    },
+    {
+      "path": "docs/screenshots/source.jpg",
+      "bytes": 61700,
+      "sha256": "d98479cdea51f113b42907f563a1f5037587294a683dfacddaf262962760b470",
+      "raster_width": 1265,
+      "raster_height": 712,
+      "context": "Source drawer showing the U.S. reference model and Canadian composite typical-year weather provenance.",
+      "filesystem_last_modified_utc": "2026-11-30T01:32:57.033722+00:00",
+      "route": "/"
+    },
+    {
+      "path": "docs/screenshots/diagnostics.jpg",
+      "bytes": 76187,
+      "sha256": "189168906ac804ac4361577244916587a1f9468c47f2f52c563b321d8634fb58",
+      "raster_width": 1265,
+      "raster_height": 712,
+      "context": "Retained native diagnostics, including both disclosed warnings.",
+      "filesystem_last_modified_utc": "2026-11-30T01:33:06.029860+00:00",
+      "route": "/"
+    },
+    {
+      "path": "docs/screenshots/scenario.jpg",
+      "bytes": 52214,
+      "sha256": "9c3f9c4f99fffecf89daaf729c7f865241afeccd101dbb651171e878501fbf30",
+      "raster_width": 1265,
+      "raster_height": 712,
+      "context": "Accepted custom factors lighting 0.82 and infiltration 0.71; captured after completion, not during a running simulation.",
+      "filesystem_last_modified_utc": "2026-11-30T01:32:36.010134+00:00",
+      "route": "/"
+    },
+    {
+      "path": "docs/screenshots/cancellation.jpg",
+      "bytes": 50830,
+      "sha256": "495c4eaca0de20324d9fd4b3d99beb5f2737128f5b6dd7e66c4255d26dd83b0b",
+      "raster_width": 1265,
+      "raster_height": 712,
+      "context": "Later lighting 0.83 / infiltration 0.71 attempt cancelled; previously accepted custom result remains available.",
+      "filesystem_last_modified_utc": "2026-11-30T01:36:48.596204+00:00",
+      "route": "/"
+    },
+    {
+      "path": "docs/screenshots/mobile.jpg",
+      "bytes": 41100,
+      "sha256": "51e5ac9a9a79381bdcf684fcd721ef1e1bf87b9d65c5b00c6e015b43c1b0c5f1",
+      "raster_width": 375,
+      "raster_height": 812,
+      "context": "Mobile Facility electricity calendar for accepted factors 0.82 / 0.71.",
+      "filesystem_last_modified_utc": "2026-11-30T01:38:19.676651+00:00",
+      "route": "/"
+    },
+    {
+      "path": "docs/screenshots/legacy.jpg",
+      "bytes": 45476,
+      "sha256": "66469c5d7ba79f4ea365081b4b496a2748bd74be79d436a9aaa27a0b52599620",
+      "raster_width": 1265,
+      "raster_height": 712,
+      "context": "Preserved Poisson solver after Compare methods: all three methods converged; final dark chart and readable labels.",
+      "filesystem_last_modified_utc": "2026-11-30T01:42:38.685277+00:00",
+      "route": "/legacy/"
+    }
+  ]
+}

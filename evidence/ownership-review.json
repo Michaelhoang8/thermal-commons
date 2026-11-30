@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "reviewed_at": "2026-11-30T01:30:09.573226+00:00",
+  "reviewer": "Independent sibling agent",
+  "status": "passed within bounded source-read scope",
+  "scope": [
+    "Frozen analytical implementation and admission/publication identity",
+    "Accepted-directory rename and restart receipt reconciliation",
+    "Cancellation/owned Python and native child lifecycle",
+    "Loopback HTTP framing, body deadline and accepted archive identity",
+    "OS lifetime ownership of local state before recovery"
+  ],
+  "findings": [
+    {
+      "issue": "Startup could label a verified accepted result interrupted after the rename-to-receipt crash window",
+      "resolution": "Startup verifies accepted run identity against the interrupted job and reconciles it to completed; matching/mismatching temporary fixture tests are present"
+    },
+    {
+      "issue": "Long-lived admission could hash changed source files while retaining old imported analytical code",
+      "resolution": "Import-time analytical source inventory is frozen; current disk drift rejects and publication rechecks admitted identity; focused drift test is present"
+    },
+    {
+      "issue": "A second service could recover and alter the first owner\u2019s live state files",
+      "resolution": "Nonblocking OS state-directory lifetime lock is acquired before recovery, closed-state admission is fenced and ownership remains held until worker termination; duplicate-owner/reacquisition test is present"
+    }
+  ],
+  "execution": "Source inspection only. No Python tests, EnergyPlus runs, services, browser sessions, runtime data, or lifecycle drills were executed by this reviewer. Owner-reported executions are retained separately.",
+  "limits": [
+    "Trusted local filesystem scope; not a hostile-filesystem sandbox or a power-loss durability certification",
+    "Numerical model and weather interpretation covered by separate review",
+    "No assertion of production deployment or building performance validation"
+  ],
+  "sha256": {
+    "thermal/contracts.py": "f57da66b59c4011dacd58bedc7be1f24ed5e6f6ef2eedad7ca4baeb6660b2c13",
+    "thermal/engine.py": "a4dd4920b564a90f3e1459bc82dd93bbf5240f4ac6e23e55bfedecc6c7546f3d",
+    "thermal/cli.py": "e1fad59f4ae15db3e0d411c6311a168ce3710d8f6d911c189c8af797e29fe2e8",
+    "thermal/service.py": "8f5a27f9e730672470cf46de6195920bf3aa98cf5f03bb5a249053e9c1897543",
+    "thermal/server.py": "4b87949110a1652e25f7e424848165624bb6b929a4be999f71fdaf29098762e0",
+    "scripts/drill_native.py": "19997fa289406c9e627b35d7e5b2490d4f5c6a2c4cc7ad4ab0b4852c06923e1a",
+    "tests/test_energy.py": "fa71e750fc2dc0d88953ffbee1236c3b701c3fea3f30acb70adce9a213b1f97a"
+  }
+}

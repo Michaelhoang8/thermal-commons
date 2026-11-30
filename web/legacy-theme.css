@@ -1,0 +1,95 @@
+@font-face {
+  font-family: Gabarito;
+  src: url('/fonts/gabarito.ttf');
+}
+@font-face {
+  font-family: Recursive;
+  src: url('/fonts/recursive.ttf');
+}
+:root {
+  --muted: #c4c3bc;
+}
+html {
+  color-scheme: dark;
+}
+body,
+header,
+main,
+footer,
+dialog {
+  background: #151719 !important;
+  color: #f2ede6 !important;
+  font-family: Gabarito, sans-serif !important;
+}
+button,
+input,
+select {
+  background: #24282a !important;
+  color: #f2ede6 !important;
+  border-color: #596062 !important;
+  font-family: Gabarito, sans-serif !important;
+}
+h1,
+h2,
+h3,
+label,
+summary {
+  color: #f2ede6 !important;
+  font-family: Gabarito, sans-serif !important;
+}
+p,
+small,
+span,
+.hint,
+.subtitle,
+#status,
+thead,
+th {
+  color: #c4c3bc;
+}
+dialog::backdrop {
+  background: #000a;
+}
+dialog,
+header,
+footer {
+  border-color: #4a5051 !important;
+}
+a {
+  color: #eea176;
+}
+button.primary {
+  background: #e7a278 !important;
+  color: #201b17 !important;
+}
+canvas {
+  border-color: #596062 !important;
+}
+.edge,
+.field-head,
+.toolbar,
+.controls,
+.legend {
+  background: #1e2123 !important;
+  color: #e6e3dc !important;
+}
+#chart {
+  background: #1e2123;
+}
+#chart text {
+  fill: #d5d1c9;
+  font-family: Recursive, monospace;
+  font-variation-settings: 'MONO' 1;
+}
+#chart line {
+  stroke: #454b4e;
+}
+#chart polyline[stroke='#4e8298'] {
+  stroke: #8cc6d7;
+}
+#chart polyline[stroke='#a45b39'] {
+  stroke: #efa77e;
+}
+#chart polyline[stroke='#706d3f'] {
+  stroke: #c6cb8b;
+}

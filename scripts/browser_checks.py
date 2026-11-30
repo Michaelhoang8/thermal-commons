@@ -1,0 +1,177 @@
+"""Hosted Chromium workflow; root CUA captures local review images separately."""
+
+import json
+from pathlib import Path
+import socket
+import subprocess
+import sys
+import time
+from urllib.request import urlopen
+
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    directory = ROOT / ".runtime/browser"
+    directory.mkdir(parents=True, exist_ok=True)
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        port = sock.getsockname()[1]
+    log = (directory / "server.log").open("wb")
+    server = subprocess.Popen(
+        [sys.executable, "serve.py", "--port", str(port), "--state", str(directory / "state")],
+        cwd=ROOT,
+        stdout=log,
+        stderr=subprocess.STDOUT,
+    )
+    base = f"http://127.0.0.1:{port}"
+    checks = []
+    try:
+        deadline = time.monotonic() + 40
+        while time.monotonic() < deadline:
+            try:
+                with urlopen(base + "/api/meta", timeout=2):
+                    break
+            except OSError:
+                time.sleep(0.15)
+        else:
+            raise AssertionError("Owned browser server did not become ready")
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            context = browser.new_context(
+                viewport={"width": 1440, "height": 1000},
+                accept_downloads=True,
+                record_video_dir=str(directory / "video"),
+                record_video_size={"width": 1280, "height": 720},
+            )
+            context.tracing.start(screenshots=True, snapshots=True)
+            page = context.new_page()
+            errors = []
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            try:
+                page.goto(base)
+                expect(page.locator("#notice")).to_contain_text(
+                    "Baseline · native EnergyPlus", timeout=40000
+                )
+                assert page.evaluate("document.fonts.check('16px Gabarito')")
+                expect(page.locator("#electric-total")).to_have_text("63,842.9")
+                page.screenshot(path=str(directory / "calendar.png"), full_page=True)
+                page.get_by_label("Accepted scenario", exact=True).select_option(
+                    label="Lighting −25%"
+                )
+                expect(page.locator("#notice")).to_contain_text("Lighting −25%")
+                page.get_by_label("Calendar difference from baseline", exact=True).check()
+                expect(page.locator("#comparison-note")).to_contain_text("details are absolute")
+                page.locator("#calendar").focus()
+                page.keyboard.press("ArrowRight")
+                expect(page.locator("#day-title")).to_have_text("January 2")
+                checks.append(
+                    "native scenario, calendar-only difference and keyboard hour selection"
+                )
+                page.get_by_role("button", name="Inspect building & zones", exact=True).click()
+                expect(page.locator("#building polygon")).to_have_count(5)
+                page.get_by_role("tab", name="Source", exact=True).click()
+                expect(page.locator("#weather-source")).to_contain_text("3031092")
+                with page.expect_download() as download:
+                    page.get_by_role("link", name="Original EPW", exact=True).click()
+                download.value.save_as(directory / "original.epw")
+                assert (directory / "original.epw").read_bytes() == (
+                    ROOT / "sources/weather/Calgary.epw"
+                ).read_bytes()
+                page.get_by_role("tab", name="Diagnostics", exact=True).click()
+                expect(page.locator("#diagnostics")).to_contain_text("Warning")
+                page.screenshot(path=str(directory / "diagnostics.png"), full_page=True)
+                page.get_by_role("tab", name="Scenario", exact=True).click()
+                page.get_by_label("Lighting factor", exact=True).fill("0.82")
+                page.get_by_label("Infiltration factor", exact=True).fill("0.71")
+                page.get_by_role("button", name="Run scenario", exact=True).click()
+                expect(page.locator("#job-status")).to_contain_text(
+                    "Simulation accepted", timeout=90000
+                )
+                run_id = page.locator("#run").input_value()
+                assert len(run_id) == 64
+                page.get_by_role("button", name="Close simulation panel", exact=True).click()
+                with page.expect_download() as download:
+                    page.get_by_role("link", name="Scenario JSON", exact=True).click()
+                download.value.save_as(directory / "scenario.json")
+                with page.expect_download() as download:
+                    page.get_by_role("link", name="Hourly CSV", exact=True).click()
+                download.value.save_as(directory / "hourly.csv")
+                subprocess.run(
+                    [
+                        sys.executable,
+                        "scripts/verify_reference.py",
+                        str(directory / "state/accepted" / run_id),
+                        "--report",
+                        str(directory / "scenario.json"),
+                        "--csv",
+                        str(directory / "hourly.csv"),
+                        "--output",
+                        str(directory / "download-check.json"),
+                    ],
+                    cwd=ROOT,
+                    check=True,
+                    capture_output=True,
+                    timeout=45,
+                )
+                checks.append(
+                    "real native execution and independently reconciled JSON/CSV downloads"
+                )
+                page.get_by_role("button", name="Simulation & assumptions", exact=True).click()
+                page.get_by_role("button", name="Run scenario", exact=True).click()
+                expect(page.locator("#job-status")).to_contain_text(
+                    "Identical accepted input reused"
+                )
+                page.get_by_label("Lighting factor", exact=True).fill("0.83")
+                page.get_by_role("button", name="Run scenario", exact=True).click()
+                expect(
+                    page.get_by_role("button", name="Cancel simulation", exact=True)
+                ).to_be_enabled()
+                page.get_by_role("button", name="Cancel simulation", exact=True).click()
+                expect(page.locator("#job-status")).to_contain_text("cancelled", timeout=20000)
+                expect(page.locator("#run")).to_have_value(run_id)
+                page.screenshot(path=str(directory / "cancelled.png"), full_page=True)
+                checks.append("idempotent reuse and cancellation preserving accepted selection")
+                page.get_by_role("button", name="Close simulation panel", exact=True).click()
+                page.set_viewport_size({"width": 390, "height": 844})
+                assert page.evaluate(
+                    "document.documentElement.scrollWidth <= document.documentElement.clientWidth"
+                )
+                page.screenshot(path=str(directory / "mobile.png"), full_page=True)
+                page.goto(base + "/legacy/")
+                page.get_by_role("button", name="Compare methods", exact=True).click()
+                expect(page.locator("#summary tr")).to_have_count(3, timeout=20000)
+                assert page.evaluate(
+                    "getComputedStyle(document.body).fontFamily.includes('Gabarito')"
+                )
+                checks.append("mobile layout and real preserved Poisson worker comparison")
+                assert not errors, errors
+            except Exception:
+                page.screenshot(path=str(directory / "failure.png"), full_page=True)
+                raise
+            finally:
+                context.tracing.stop(path=str(directory / "trace.zip"))
+                context.close()
+                browser.close()
+        (directory / "checks.json").write_text(
+            json.dumps(
+                {"passed": True, "checks": checks, "browser": "Chromium / Playwright 1.58.0"},
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+    finally:
+        server.terminate()
+        try:
+            server.wait(timeout=20)
+        except subprocess.TimeoutExpired:
+            server.kill()
+            server.wait(timeout=5)
+        log.close()
+
+
+if __name__ == "__main__":
+    main()

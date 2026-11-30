@@ -1,29 +1,77 @@
-name: Tests
+name: Native simulation and contracts
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 5
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest]
-        node: ['22', '24']
-        include:
-          - os: windows-latest
-            node: '24'
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     env:
       PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ matrix.node }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: node --test
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.20.0'
+      - run: python -m pip install ruff==0.14.6
+      - run: npm ci
+      - run: python -m ruff check thermal scripts tests/test_energy.py serve.py
+      - run: python -m ruff format --check thermal scripts tests/test_energy.py serve.py
+      - run: npx prettier --check web/app.js web/index.html web/style.css web/legacy-theme.css
+      - run: npm test
       - run: npm run check
-      - run: python -m unittest discover -s tests -v
+      - run: node --check web/app.js
+      - run: python -m unittest discover -s tests -p "test_*.py" -v
+      - run: python scripts/verify_reference.py --output .runtime/retained-reference.json
+      - run: python scripts/bootstrap_energyplus.py
+      - run: python -m thermal.cli --parameters '{"lighting":1.0,"infiltration":1.0}' --output .runtime/native-ci
+      - run: python scripts/verify_reference.py .runtime/native-ci --output .runtime/fresh-reference.json
+      - run: python scripts/drill_native.py --output .runtime/native-recovery.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-${{ matrix.os }}
+          include-hidden-files: true
+          path: |
+            .runtime/*reference.json
+            .runtime/native-recovery.json
+            .runtime/native-ci/manifest.json
+            .runtime/native-ci/report.json.gz
+            .runtime/native-ci/eplusout.err
+            .runtime/native-ci/eplusout.end
+            .runtime/native-ci/stdout.log
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install playwright==1.58.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/bootstrap_energyplus.py
+      - run: python scripts/browser_checks.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-browser-workflow
+          include-hidden-files: true
+          path: |
+            .runtime/browser/checks.json
+            .runtime/browser/download-check.json
+            .runtime/browser/*.png
+            .runtime/browser/*.log
+            .runtime/browser/trace.zip
+            .runtime/browser/video/*.webm

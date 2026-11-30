@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "retrieved_at": "2026-11-30T00:53:20.855143+00:00",
+  "energyplus_commit": "4bd7a1f26fb749a83257855aba6760e26c8a3c8f",
+  "weather_station": "3031092",
+  "weather_dataset": "NRCan CWEC 2023 typical meteorological year",
+  "catalogue_url": "https://open.canada.ca/data/en/dataset/55438acb-aa67-407a-9fdb-1cb21eb24e28",
+  "weather_license": "Open Government Licence - Canada",
+  "files": {
+    "model/SmallOffice.idf": {
+      "url": "https://raw.githubusercontent.com/NatLabRockies/EnergyPlus/4bd7a1f26fb749a83257855aba6760e26c8a3c8f/testfiles/RefBldgSmallOfficeNew2004_Chicago.idf",
+      "bytes": 243080,
+      "sha256": "51915cfb9b6569d4bef230f9cc46de0585c745be05926363817185b4fe2af1a4"
+    },
+    "model/EnergyPlus-LICENSE.txt": {
+      "url": "https://raw.githubusercontent.com/NatLabRockies/EnergyPlus/4bd7a1f26fb749a83257855aba6760e26c8a3c8f/LICENSE.txt",
+      "bytes": 3169,
+      "sha256": "6056c62430939d292fe52a0a7e1cf037d30b110ddb58fe4d51397531d187d653"
+    },
+    "weather/Calgary.epw": {
+      "url": "https://www.download-telecharger.services.geo.ca/pub/nrcan_rncan/Solar-energy_Energie-solaire/CWEC_2023/AB/3031092/CAN_AB_CALGARY-INTL-A_3031092_CWEC.epw",
+      "bytes": 1606130,
+      "sha256": "b1c1a7d73233f1a9277de481048bbe2a1201de77b3d1c49137612e6e0dc3d847"
+    },
+    "weather/Calgary.ddy": {
+      "url": "https://www.download-telecharger.services.geo.ca/pub/nrcan_rncan/Solar-energy_Energie-solaire/CWEC_2023/AB/3031092/CAN_AB_CALGARY-INTL-A_3031092_CWEC.ddy",
+      "bytes": 193856,
+      "sha256": "c28701b1daed0330d890295063a0e7703bd59f3a3cf4d9e03a0164d345b078dc"
+    },
+    "weather/Calgary.stat": {
+      "url": "https://www.download-telecharger.services.geo.ca/pub/nrcan_rncan/Solar-energy_Energie-solaire/CWEC_2023/AB/3031092/CAN_AB_CALGARY-INTL-A_3031092_CWEC.stat",
+      "bytes": 33553,
+      "sha256": "02b04791ac9f870eab3ba9028998ae8cb438d3c9d73a75599c837dd0f7f30934"
+    },
+    "weather/TMY_File_Descriptions.pdf": {
+      "url": "https://www.download-telecharger.services.geo.ca/pub/nrcan_rncan/Solar-energy_Energie-solaire/CWEC_2023/TMY_File_Descriptions.pdf",
+      "bytes": 409695,
+      "sha256": "706b03a9fe77786768483dab4e1bea3c6f56fe6ab397e16af068d05b0aee0ad1"
+    },
+    "weather/Format_of_CWEC_TMY_and_TDY_Files.pdf": {
+      "url": "https://www.download-telecharger.services.geo.ca/pub/nrcan_rncan/Solar-energy_Energie-solaire/CWEC_2023/Format_of_CWEC_TMY_and_TDY_Files.pdf",
+      "bytes": 436478,
+      "sha256": "714bc7cbf189bd379c73621f35526f2bb82d6cc469c54b6e8b7b2201b51ff2ec"
+    },
+    "weather/open-government-licence.html": {
+      "url": "https://open.canada.ca/en/open-government-licence-canada",
+      "bytes": 23088,
+      "sha256": "e62c3211e4bdc94fa4b6ca6bf541749c18b468c994ccae55e32603fafe7204cd"
+    }
+  }
+}

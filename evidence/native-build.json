@@ -1,0 +1,94 @@
+[
+  {
+    "scenario": "baseline",
+    "run_id": "511b34732c82648dc2f3a9764dba58642501dc5f742b5614753cc0d9d893eee2",
+    "measurements": {
+      "elapsed_seconds": 9.732101200032048,
+      "peak_working_set_bytes": 287498240,
+      "native_returncode": 0
+    },
+    "totals_kwh": {
+      "Electricity:Facility": 63842.94473913331,
+      "NaturalGas:Facility": 29250.89739774473,
+      "InteriorLights:Electricity": 16165.7576116608,
+      "ExteriorLights:Electricity": 10029.565,
+      "InteriorEquipment:Electricity": 24678.740610888002,
+      "Fans:Electricity": 12113.900158405298,
+      "Cooling:Electricity": 854.9813581438308,
+      "Heating:Electricity": 0.0,
+      "Pumps:Electricity": 3.5376923076923084e-08,
+      "Heating:NaturalGas": 26027.05388212196,
+      "WaterSystems:NaturalGas": 3223.8435156227715
+    },
+    "warnings": 2
+  },
+  {
+    "scenario": "lighting",
+    "run_id": "3d3bde0f78cb6fd5a7b6c5515c75468e32692f10a1f3194186e87ed6b4308ec1",
+    "measurements": {
+      "elapsed_seconds": 8.771057700039819,
+      "peak_working_set_bytes": 287977472,
+      "native_returncode": 0
+    },
+    "totals_kwh": {
+      "Electricity:Facility": 58994.7881032483,
+      "NaturalGas:Facility": 31172.721698121302,
+      "InteriorLights:Electricity": 12124.318208745603,
+      "ExteriorLights:Electricity": 10029.565,
+      "InteriorEquipment:Electricity": 24678.740610888002,
+      "Fans:Electricity": 11380.387978955958,
+      "Cooling:Electricity": 781.7763046233565,
+      "Heating:Electricity": 0.0,
+      "Pumps:Electricity": 3.5376923076923084e-08,
+      "Heating:NaturalGas": 27948.87791889199,
+      "WaterSystems:NaturalGas": 3223.8437792293093
+    },
+    "warnings": 2
+  },
+  {
+    "scenario": "envelope",
+    "run_id": "d18bf0aae8cb10d2880b5268f657633b37d0978b8d540e4050f342c447288d20",
+    "measurements": {
+      "elapsed_seconds": 9.176768799952697,
+      "peak_working_set_bytes": 287215616,
+      "native_returncode": 0
+    },
+    "totals_kwh": {
+      "Electricity:Facility": 63652.15840774719,
+      "NaturalGas:Facility": 26533.005497700196,
+      "InteriorLights:Electricity": 16165.7576116608,
+      "ExteriorLights:Electricity": 10029.565,
+      "InteriorEquipment:Electricity": 24678.740610888002,
+      "Fans:Electricity": 11910.151881750176,
+      "Cooling:Electricity": 867.94330341283,
+      "Heating:Electricity": 0.0,
+      "Pumps:Electricity": 3.5376923076923084e-08,
+      "Heating:NaturalGas": 23309.16406603132,
+      "WaterSystems:NaturalGas": 3223.8414316688763
+    },
+    "warnings": 2
+  },
+  {
+    "scenario": "combined",
+    "run_id": "d6382eb631813d537898c43d9c8df8e79a8bdbb790d664a528f378c3c55ba083",
+    "measurements": {
+      "elapsed_seconds": 9.635554200038314,
+      "peak_working_set_bytes": 287457280,
+      "native_returncode": 0
+    },
+    "totals_kwh": {
+      "Electricity:Facility": 58635.94214856014,
+      "NaturalGas:Facility": 28496.39224339715,
+      "InteriorLights:Electricity": 12124.318208745603,
+      "ExteriorLights:Electricity": 10029.565,
+      "InteriorEquipment:Electricity": 24678.740610888002,
+      "Fans:Electricity": 11008.468935124554,
+      "Cooling:Electricity": 794.8493937666051,
+      "Heating:Electricity": 0.0,
+      "Pumps:Electricity": 3.5376923076923084e-08,
+      "Heating:NaturalGas": 25272.550196898956,
+      "WaterSystems:NaturalGas": 3223.8420464981946
+    },
+    "warnings": 2
+  }
+]
