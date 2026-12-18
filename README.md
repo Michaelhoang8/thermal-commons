@@ -60,8 +60,6 @@ CI runs offline retained-data checks plus a fresh native run and recovery drill 
 
 ## Job and sources
 
-The rebuild maps to the primary Egis Group [Energy Specialist – Buildings](https://jobs.smartrecruiters.com/EgisGroup/744000160910555) description: energy modeling, analytical work and technical reporting. That Toronto posting is **expired**, and its 5+ years and professional qualifications make it an experienced stretch reference. Its original publication date was not established. The project does not demonstrate field audits, CEM/PEng status or measured M&V work. See [role mapping](docs/job-source.json) and the [interview guide](docs/INTERVIEW.md).
-
 The weather is **NRCan CWEC 2023, Calgary International A, station 3031092**, preserving 8,760 records, flags and selected month years. It joins representative months from nine years, not one continuous observed year. Contains information licensed under the Open Government Licence – Canada. The EnergyPlus input licence and local Gabarito/Recursive font OFLs remain separate from the application's MIT licence.
 
 [Provenance](docs/PROVENANCE.md) · [Source manifest](sources/manifest.json) · [Architecture](docs/ARCHITECTURE.md) · [Original solver documentation](docs/LEGACY.md)

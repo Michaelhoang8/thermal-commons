@@ -293,11 +293,6 @@
       "sha256": "7e1c94b0073613af48cde029db4887d1c9fc89606f9e4eb178ea7f16e79b4cdf"
     },
     {
-      "path": "docs/INTERVIEW.md",
-      "bytes": 3181,
-      "sha256": "7bf98ebcb1e4c400912f10a9bfc90b80d21fba2fbbb095ebdf7970afd814462b"
-    },
-    {
       "path": "docs/LEGACY.md",
       "bytes": 6054,
       "sha256": "adac5e2dea23731dffb2b63f983517e2fdb2a4cff85ec3d2b644e47f546526dd"
@@ -321,11 +316,6 @@
       "path": "docs/VALIDATION.md",
       "bytes": 3719,
       "sha256": "74383e83c307769ce5f4a45c5d84ddc565caa3f29083c113bfe13b1292364a5e"
-    },
-    {
-      "path": "docs/job-source.json",
-      "bytes": 1791,
-      "sha256": "58b4b357f4b33e50705d5ce744cd64bab72ac7ad88d47a77a595a786b3f21885"
     },
     {
       "path": "docs/screenshots/building.jpg",

@@ -24,4 +24,4 @@ Gabarito and Recursive are locally bundled from pinned commits of Google Fonts. 
 
 ## Job reference
 
-The Egis Group **Energy Specialist – Buildings** primary employer page was inspected and explicitly marked expired. Its Toronto location, 5+ years of experience and professional qualification requirements make this an experienced stretch reference. `docs/job-source.json` records factual role mapping and the verification limit: no original publication date was established. Building audits, credentialed engineering work and measured M&V are not demonstrated by this repository.
+Building audits, credentialed engineering work and measured M&V are not demonstrated by this repository.
