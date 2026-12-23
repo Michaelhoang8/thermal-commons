@@ -58,7 +58,7 @@ Python tests cover strict contracts, corrupted/truncated outputs, meter units, i
 
 CI runs offline retained-data checks plus a fresh native run and recovery drill on Windows and Ubuntu. Its separate pinned Chromium workflow exercises real native execution, cache reuse, cancellation, independently verified downloads, mobile layout and the legacy worker. All three jobs passed in [run 46336847062](https://github.com/Michaelhoang8/thermal-commons/actions/runs/46336847062). [Hosted evidence](docs/CI.md) retains the original reports, screenshots, video and trace, including explicit limits on raw native files not uploaded by CI.
 
-## Job and sources
+## Sources
 
 The weather is **NRCan CWEC 2023, Calgary International A, station 3031092**, preserving 8,760 records, flags and selected month years. It joins representative months from nine years, not one continuous observed year. Contains information licensed under the Open Government Licence – Canada. The EnergyPlus input licence and local Gabarito/Recursive font OFLs remain separate from the application's MIT licence.
 

@@ -22,6 +22,6 @@ The factors, common climate-control adaptations, JSON contracts, deterministic f
 
 Gabarito and Recursive are locally bundled from pinned commits of Google Fonts. Exact hashes, URLs and sizes are in `web/fonts/manifest.json`; each original SIL Open Font License is retained. Recursive's `MONO` variation axis is used for numerical metadata.
 
-## Job reference
+## Not covered
 
 Building audits, credentialed engineering work and measured M&V are not demonstrated by this repository.
