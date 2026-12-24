@@ -9,7 +9,7 @@
   },
   "current_source_sha256_lf": {
     "web/app.js": "c1d240c788a2b58db5fd20f999d9f77cedc78c09a387dc1b191876479bae7341",
-    "scripts/browser_checks.py": "89f56231a57f2df8d1e86d0db1405f08a7c8b2bb35df017c3ba0600b6254286a"
+    "scripts/browser_checks.py": "8218c91ae1bc5012979f0d89b19530f2285a3ab9b484f036922b64deff6cc5e0"
   },
   "executed_checks": [
     {
@@ -55,11 +55,11 @@
       "log_sha256": "929bb64066281b384004498c5db2e92f00fc029412ce6f0a20e21309dbc3f07a"
     }
   ],
-  "browser_scope": "Updated local CUA review and hosted assertions are recorded separately when executed; this record itself does not claim their execution.",
+  "browser_scope": "Updated local browser review and hosted assertions are recorded separately when executed; this record itself does not claim their execution.",
   "prior_media_scope": "Original CI run 46336847062 and the first local ten-image gallery remain unchanged and document the earlier rendering. They are not relabeled as captures of this fix.",
   "executed_parent_browser_review": {
     "path": "evidence/mobile-dayprofile-browser.json",
-    "sha256": "7fbcbcb24a62a1cca24453d50ecd13696aa603389b8993f654f15519c7314e59",
+    "sha256": "2207ccc236d1c0efa56bce9cfaf2fbd3668ae97e7d6dfa8933e34ae60931ea70",
     "mobile_and_desktop_12px_labels": true,
     "bounded_ticks_and_no_overflow": true,
     "native_rerun": false

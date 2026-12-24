@@ -289,8 +289,8 @@
     },
     {
       "path": "docs/CI.md",
-      "bytes": 5641,
-      "sha256": "7e1c94b0073613af48cde029db4887d1c9fc89606f9e4eb178ea7f16e79b4cdf"
+      "bytes": 5609,
+      "sha256": "723c06fffda9167e4148e91e08bd4324ffe57b65d98d63a396396a3126a9a5b6"
     },
     {
       "path": "docs/LEGACY.md",
@@ -314,8 +314,8 @@
     },
     {
       "path": "docs/VALIDATION.md",
-      "bytes": 3719,
-      "sha256": "74383e83c307769ce5f4a45c5d84ddc565caa3f29083c113bfe13b1292364a5e"
+      "bytes": 3697,
+      "sha256": "25c1c7beb73cdae419e46fbbd7f8f8178fb17bbbbdf42f20a729bce581a4f79a"
     },
     {
       "path": "docs/screenshots/building.jpg",
@@ -349,13 +349,13 @@
     },
     {
       "path": "docs/screenshots/manifest.json",
-      "bytes": 6171,
-      "sha256": "d4ae84c6cb759b5fc20f4eaa6cfceaa5b51e0a2ec57d14625b528e28c0f85f1b"
+      "bytes": 6148,
+      "sha256": "546cc31ffd64f012e2dd771442defe6473a9fca745291486c7c401bda0aa2de6"
     },
     {
       "path": "docs/screenshots/mobile-dayprofile-manifest.json",
-      "bytes": 1172,
-      "sha256": "65053d0084a6520784366a06ac6d2720c488b17a19feb72dfc441d2e4358d670"
+      "bytes": 1156,
+      "sha256": "7eb1265a96a56e8c4b6b00b8086290bb090b0523b1b09503626e08c57e451db5"
     },
     {
       "path": "docs/screenshots/mobile-dayprofile.jpg",
@@ -389,8 +389,8 @@
     },
     {
       "path": "evidence/browser-cancellation-verification.json",
-      "bytes": 1890,
-      "sha256": "f691680b362c4fa88f3676f588d93b29da4798add0fcf6f2038dbad669c93f9e"
+      "bytes": 1874,
+      "sha256": "9e44e67e164462b5eccd5a3fd40c25389894a2b144aa64febb466c3d3d87e58d"
     },
     {
       "path": "evidence/browser-download-verification.json",
@@ -419,8 +419,8 @@
     },
     {
       "path": "evidence/browser-session.json",
-      "bytes": 5613,
-      "sha256": "ab5ffc069e3a990f71f2cbcda07e04639f90871ace6e49f546b668ee7f6d5008"
+      "bytes": 5597,
+      "sha256": "ae6ba63eb63698c2ff0b1d4ffb7a57d4f7d72b4a724758dd7ce1a150dc2c7cc9"
     },
     {
       "path": "evidence/ci/46336847062/actual-browser-workflow/calendar.png",
@@ -649,18 +649,18 @@
     },
     {
       "path": "evidence/local-checks.json",
-      "bytes": 9922,
-      "sha256": "4c41564ba1c8b09cc201e5f055ed8d0828fbaf3d10fc0b6f059ddbae0db757fe"
+      "bytes": 9919,
+      "sha256": "cb9d6ac0c8a6a6665aa0b5598a0da02688b9f6a325659a33384d7ab707003888"
     },
     {
       "path": "evidence/mobile-day-profile-followup.json",
-      "bytes": 2821,
-      "sha256": "b29cee362d13d040ca3ddf64af66c962d18385ebf1daaf2fd2fd217fd7a830b8"
+      "bytes": 2825,
+      "sha256": "8ce5439f81f9f5afc867df830005560aede923fb0bc39b8675adfc6ab00fa9ea"
     },
     {
       "path": "evidence/mobile-dayprofile-browser.json",
-      "bytes": 6437,
-      "sha256": "7fbcbcb24a62a1cca24453d50ecd13696aa603389b8993f654f15519c7314e59"
+      "bytes": 6434,
+      "sha256": "2207ccc236d1c0efa56bce9cfaf2fbd3668ae97e7d6dfa8933e34ae60931ea70"
     },
     {
       "path": "evidence/native-build.json",
@@ -719,8 +719,8 @@
     },
     {
       "path": "scripts/browser_checks.py",
-      "bytes": 10358,
-      "sha256": "89f56231a57f2df8d1e86d0db1405f08a7c8b2bb35df017c3ba0600b6254286a"
+      "bytes": 10357,
+      "sha256": "8218c91ae1bc5012979f0d89b19530f2285a3ab9b484f036922b64deff6cc5e0"
     },
     {
       "path": "scripts/build_examples.py",
@@ -744,8 +744,8 @@
     },
     {
       "path": "scripts/validate.py",
-      "bytes": 3255,
-      "sha256": "cca2293cc1bfc3074c2599802b71994d76c0c89e22dd91168241bded7bee0cf6"
+      "bytes": 3252,
+      "sha256": "86fca05b6569eb393a5e05ba21485d2d5b4af50d48b8d868de8b5039314b2f0e"
     },
     {
       "path": "scripts/verify_archive.py",

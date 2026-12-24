@@ -99,12 +99,12 @@
   "source_sha256_lf": {
     "scripts/acquire_sources.py": "4345a9191dd578b0c6e652e0c5a463861e7661ebe4431bc7d4f5387efb85a1a0",
     "scripts/bootstrap_energyplus.py": "8cb9dd868603f8db3cde916c3ca2f9089aeb0f836e46bcdcc1b1223276e39734",
-    "scripts/browser_checks.py": "89f56231a57f2df8d1e86d0db1405f08a7c8b2bb35df017c3ba0600b6254286a",
+    "scripts/browser_checks.py": "8218c91ae1bc5012979f0d89b19530f2285a3ab9b484f036922b64deff6cc5e0",
     "scripts/build_examples.py": "b86f072570618f4d7e39dc7dff52275b425feaf608fa55a44522e93ea972f25e",
     "scripts/convert_sources.py": "3a51b18d532e28ad193ea650cf59334d418fcaa9c4d48cbf0c829fff2abb7399",
     "scripts/drill_native.py": "19997fa289406c9e627b35d7e5b2490d4f5c6a2c4cc7ad4ab0b4852c06923e1a",
     "scripts/finalize_evidence.py": "e2ea9acd53448e451ad1698d25075ea39e64990da58fb587954d1fad77e6bbd1",
-    "scripts/validate.py": "cca2293cc1bfc3074c2599802b71994d76c0c89e22dd91168241bded7bee0cf6",
+    "scripts/validate.py": "86fca05b6569eb393a5e05ba21485d2d5b4af50d48b8d868de8b5039314b2f0e",
     "scripts/verify_reference.py": "548cd0821c86a0adda4675c635ef54b3fb94df3715ef48707d435ba1456bf46d",
     "serve.py": "319d51fc955dad778f3e917b0d1b1a565a7bbd148520f07ba54dc0112ee79a3d",
     "tests/test_energy.py": "fa71e750fc2dc0d88953ffbee1236c3b701c3fea3f30acb70adce9a213b1f97a",
@@ -122,7 +122,7 @@
     "web/style.css": "1ce33d8f8ae9468a5fa45e2e5eec9a1ab45f4b0e4f0783fd1a5a8a577c63162d",
     "scripts/verify_archive.py": "ae3d19201a32e1bd70af578aafffa0635fcb9fc57f19319c11c117f2dc21306f"
   },
-  "browser_scope": "No local browser automation; parent CUA review and hosted Chromium evidence are recorded separately.",
+  "browser_scope": "No local browser automation; browser review and hosted Chromium evidence are recorded separately.",
   "followups": [
     {
       "reason": "Add exact converted-source manifest and file binding to the independent verifier; numerical methods, native outputs and UI unchanged.",

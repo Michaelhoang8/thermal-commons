@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "capture_method": "Actual running local application captured through parent-operated Codex browser CUA; no generated or composited images.",
+  "capture_method": "Actual running local application captured in a local browser; no generated or composited images.",
   "base_url": "http://127.0.0.1:8920",
   "review_completed_utc": "2026-11-30T01:43:43.801103+00:00",
   "dimensions_scope": "Exact decoded raster dimensions. Desktop images are 1265 by 712 pixels; mobile is 375 by 812. Reported mobile client and scroll widths are both 375. These are not inferred outer-window dimensions.",

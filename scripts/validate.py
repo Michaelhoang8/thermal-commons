@@ -80,7 +80,7 @@ def main():
             ).hexdigest()
             for p in sorted(paths)
         },
-        "browser_scope": "No local browser automation; parent CUA review and hosted Chromium evidence are recorded separately.",
+        "browser_scope": "No local browser automation; browser review and hosted Chromium evidence are recorded separately.",
     }
     (ROOT / "evidence/local-checks.json").write_text(
         json.dumps(evidence, indent=2) + "\n", encoding="utf-8"

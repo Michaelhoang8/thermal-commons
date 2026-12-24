@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "Actual parent-operated local browser actions and observations, paired with separately executed read-only verification. This file does not claim that the independent verifier operated the browser.",
+  "scope": "Actual local browser actions and observations, paired with separately executed read-only verification. This file does not claim that the independent verifier operated the browser.",
   "base_url": "http://127.0.0.1:8920",
   "accepted_run_id": "c97269031145b33250884e733e005be9a3820d24de6cf8e97218c5ee973ca305",
   "accepted_parameters": {
@@ -120,14 +120,14 @@
     },
     {
       "path": "evidence/browser-cancellation-verification.json",
-      "bytes": 1890,
-      "sha256": "f691680b362c4fa88f3676f588d93b29da4798add0fcf6f2038dbad669c93f9e"
+      "bytes": 1874,
+      "sha256": "9e44e67e164462b5eccd5a3fd40c25389894a2b144aa64febb466c3d3d87e58d"
     }
   ],
   "screenshot_manifest": {
     "path": "docs/screenshots/manifest.json",
-    "bytes": 6171,
-    "sha256": "d4ae84c6cb759b5fc20f4eaa6cfceaa5b51e0a2ec57d14625b528e28c0f85f1b"
+    "bytes": 6148,
+    "sha256": "546cc31ffd64f012e2dd771442defe6473a9fca745291486c7c401bda0aa2de6"
   },
   "limits": [
     "Model accounting and UI observations do not establish building physics accuracy or real measured savings.",

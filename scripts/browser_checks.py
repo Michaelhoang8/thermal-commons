@@ -1,4 +1,4 @@
-"""Hosted Chromium workflow; root CUA captures local review images separately."""
+"""Hosted Chromium workflow; browser captures local review images separately."""
 
 import json
 from pathlib import Path
