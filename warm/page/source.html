@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Too cold for a heat pump?</title>
+<style>
+@font-face{font-family:Icing;src:url(data:font/woff2;base64,@@ICING@@)}
+@font-face{font-family:Round;src:url(data:font/woff2;base64,@@TEXT@@);font-weight:500}
+@font-face{font-family:Round;src:url(data:font/woff2;base64,@@BOLD@@);font-weight:800}
+:root{--ginger:#a9602c;--bake:#7a3d17;--dark:#3d1c08;--red:#d0213a;--plum:#7a3fb8;--lemon:#ffc62e;--mint:#cdeee3;--leaf:#1f7a55;--side:max(18px,calc(50vw - 610px))}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--dark);background:var(--mint);font:500 18px/1.55 Round,sans-serif}
+h1,h2{font-family:Icing,cursive;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(48px,7.6vw,104px)}
+h2{font-size:clamp(38px,5vw,66px)}
+p{margin:0;max-width:62ch}
+b,strong{font-weight:800}
+:focus-visible{outline:4px solid var(--dark);outline-offset:4px;border-radius:8px}
+select{font:800 17px Round;color:inherit;background:#fff;border:3px solid var(--dark);border-radius:14px;padding:9px 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--red);margin:6px 0 0}
+label{display:block;font-weight:800}
+label output{float:right}
+section,header{padding:54px var(--side)}
+#sky{position:relative;overflow:hidden;background:#8fb4e6;padding-top:36px;padding-bottom:0}
+#sky h1{position:relative;color:#fff;paint-order:stroke;-webkit-text-stroke:10px var(--bake)}
+#sky .lede{position:relative;margin-top:14px;font-size:20px;font-weight:800;max-width:44ch}
+.scene{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr) 300px;gap:26px;align-items:end;margin-top:10px}
+#house{display:block;width:100%;height:auto;max-height:600px}
+.ground{position:absolute;left:0;bottom:0;width:100%;height:92px}
+.cane{position:relative;height:460px;margin-bottom:46px}
+.cane svg{position:absolute;inset:0;height:100%;width:100%;overflow:visible}
+.cane input{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;writing-mode:vertical-lr;direction:rtl;opacity:0;cursor:ns-resize}
+.cane input:focus-visible+svg .tube{stroke:var(--dark);stroke-width:9}
+.tally{background:#fff;border-radius:26px;padding:20px 22px;margin-bottom:106px}
+.tally .t{font:400 58px/1 Icing}
+.tally p{margin-top:8px}
+.key{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px;font-weight:800}
+.key li{display:flex;gap:10px;align-items:center}
+.key svg{width:26px;height:24px;flex:none}
+.flake{position:absolute;top:-20px;width:9px;height:9px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,980px)}}
+@media(prefers-reduced-motion:reduce){.flake{animation:none;display:none}}
+.drip{display:block;width:100%;height:38px;margin-bottom:-1px}
+.baked{background:var(--ginger);color:#fff;position:relative;padding-top:80px}
+.baked::before,.dark::before{content:"";position:absolute;left:0;right:0;top:0;height:44px;background:radial-gradient(circle at 32px 6px,#fff 30px,#0000 31px) 0 0/64px 44px repeat-x}
+.year{display:grid;grid-template-columns:330px minmax(0,1fr);gap:44px;margin-top:26px;align-items:start}
+.set{display:grid;gap:18px;background:#fff;color:var(--dark);border-radius:26px;padding:22px 24px 26px}
+.set select{margin-top:6px}
+#days{display:block;width:100%;height:auto}
+#days text{font:800 19px Round;fill:#fff}
+.said{font-size:20px;margin-top:16px}
+.plain{background:var(--mint)}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.way{background:#fff;border-radius:26px;padding:22px 24px;border:5px solid #0000}
+.way.best{border-color:var(--leaf)}
+.way h3{margin:0;font:800 20px/1.25 Round}
+.way .cash{font:400 60px/1.1 Icing;margin-top:8px}
+.way p{margin-top:6px}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:28px;max-width:900px}
+.dark{background:var(--bake);color:#fff;position:relative;padding-top:80px}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:46px;align-items:center;margin-top:20px}
+#lab{display:block;width:100%;height:auto;overflow:visible}
+#lab text{font:800 16px Round;fill:#fff}
+.sweet{background:#ffd9e0}
+.sweet p{margin-top:16px}
+details{margin-top:22px;max-width:70ch}
+summary{cursor:pointer;font-weight:800;font-size:19px}
+a{color:inherit;font-weight:800}
+@media(max-width:1040px){.scene{grid-template-columns:110px minmax(0,1fr)}.tally{grid-column:1/-1;margin-bottom:60px}.cane{margin-bottom:20px}.year,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){section,header{padding-top:40px;padding-bottom:40px}.ways,.prices{grid-template-columns:minmax(0,1fr)}.scene{gap:12px;grid-template-columns:96px minmax(0,1fr)}.cane{height:390px}.cane svg text{font-size:21px!important}#sky h1{-webkit-text-stroke-width:7px}.baked,.dark{padding-top:70px}}
+</style>
+</head>
+<body>
+<header id="sky">
+<div id="snow" aria-hidden="true"></div>
+<h1>Too cold for a heat pump?</h1>
+<p class="lede">It pulls warmth out of freezing air and puts it in your house. Slide the candy cane down and see how long it keeps up.</p>
+<svg class="ground" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q180 0 420 26T820 22T1200 30V90H0Z" fill="#fff"/></svg>
+<div class="scene">
+<div class="cane"><input id="temp" type="range" min="-35" max="18" value="8" aria-label="Temperature outside"><svg viewBox="0 0 150 460" aria-hidden="true" id="canepic"></svg></div>
+<svg id="house" viewBox="0 0 640 540" role="img"></svg>
+<div class="tally"><div class="t" id="now"></div><p id="tells" role="status"></p>
+<ul class="key"><li><svg viewBox="0 0 40 36"><use href="#gum" fill="#7a3fb8"/></svg><span id="kair"></span></li><li><svg viewBox="0 0 40 36"><use href="#gum" fill="#ffc62e"/></svg><span id="kpower"></span></li><li><svg viewBox="0 0 40 36"><use href="#gum" fill="#d0213a"/></svg><span id="khelp"></span></li></ul></div>
+</div>
+<svg width="0" height="0" style="position:absolute"><defs><g id="gum"><path d="M5 31C3 15 10 3 20 3s17 12 15 28c0 3-30 3-30 0Z"/><path d="M12 22c0-7 2-11 6-13" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round"/></g></defs></svg>
+</header>
+<section class="baked">
+<h2>A whole year of weather</h2>
+<div class="year">
+<div class="set">
+<label>Where<select id="city"></select></label>
+<label>Gas burned in a year <output id="gaso"></output><input id="gas" type="range" min="50" max="240" step="5" value="120"></label>
+<label>Heat goes round the house in<select id="water"><option value="4">Warm floors</option><option value="5">Radiators</option></select></label>
+<label>How good the pump is <output id="goodo"></output><input id="good" type="range" min="2" max="98" value="50"></label>
+<label>Big enough on its own down to <output id="aloneo"></output><input id="alone" type="range" min="-22" max="4" value="-12"></label>
+<label>Then it gets help from<select id="help"><option value="heater">An electric heater</option><option value="furnace">The old gas furnace</option></select></label>
+</div>
+<div><svg id="days" viewBox="0 0 820 470" role="img"></svg><p class="said" id="yearsaid"></p></div>
+</div>
+</section>
+<section class="plain">
+<h2>What it costs to run</h2>
+<div class="ways" id="ways"></div>
+<div class="prices">
+<label>Electricity <output id="elo"></output><input id="el" type="range" min="5" max="35" step="0.5" value="12"></label>
+<label>Gas <output id="gpo"></output><input id="gp" type="range" min="2" max="25" step="0.5" value="4.5"></label>
+<label>How dirty the electricity is <output id="grido"></output><input id="grid" type="range" min="0" max="900" step="5" value="335"></label>
+</div>
+<p class="said" id="costsaid"></p>
+</section>
+<section class="dark">
+<h2 id="labh"></h2>
+<div class="two"><svg id="lab" viewBox="0 0 760 440" role="img"></svg><p id="labsaid"></p></div>
+</section>
+<section class="sweet">
+<h2>Where this gets used</h2>
+<p>Whoever sizes a furnace, a heat pump or an air conditioner does this sum: how much heat leaks out, how much the machine can give, and what happens on the coldest night. Get it too small and people are cold. Too big and it cost too much and keeps switching on and off. Power companies do the same sum for a whole city, to know what a cold snap will ask of them.</p>
+<details><summary>Good to know</summary>
+<p>It works out how leaky your house is from the gas it burned, after taking off 30 gigajoules for hot water and cooking. Heating comes on below 16° outside. The furnace turns 95% of its gas into heat.</p>
+<p>The prices are for the energy alone. Delivery charges are different everywhere, so add yours for a truer answer. They start at 12¢ and $4.50, about what Alberta’s default electricity rate and a two-year gas deal cost in 2026. The electricity starts at 335 grams of CO2 a kilowatt-hour, Alberta’s average for 2024.</p>
+<p>These pumps heat water for floors or radiators. Ones that blow warm air through ducts are tested another way, and aren’t in here.</p>
+<p>The lab stopped at −22°, so the pump switches off below the coldest temperature it was tested at. Plenty of real ones keep going. Frost, wind and turning on and off are only counted as far as the lab counted them.</p>
+<p>Each year is a typical one, put together from real months. Real years get colder.</p>
+<p>Weather: Calgary from Natural Resources Canada (Open Government Licence), the others from the US Department of Energy. Pump tests: Heat Pump Keymark sheets collected by hplib, CC BY 4.0. Fonts: Leckerli One and M PLUS Rounded, OFL.</p>
+</details>
+</section>
+<script>
+const DATA = @@DATA@@;
+@@CODE@@
+</script>
+</body>
+</html>

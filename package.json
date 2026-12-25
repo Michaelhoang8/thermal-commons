@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test",
-    "check": "node --check core.js && node --check worker.js && node --check app.js"
+    "test": "node --test tests/*.js warm/*.js",
+    "check": "node --check core.js && node --check worker.js && node --check app.js && node --check warm/heat.js"
   },
   "engines": {
     "node": ">=22"

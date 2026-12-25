@@ -1,11 +1,8 @@
 * text=auto eol=lf
-evidence/ci/** -text -whitespace
 sources/** -text -whitespace
 data/** -text -whitespace
-web/fonts/** -text -whitespace
-evidence/browser-* -text -whitespace
 evidence/*.json -text -whitespace
-docs/screenshots/*manifest.json -text -whitespace
-docs/screenshots/*.jpg -text
-docs/screenshots/*.png -text
 evidence/initial-reference-diagnostics.txt -text -whitespace
+*.woff2 binary
+*.webp binary
+*OFL.txt -text -whitespace

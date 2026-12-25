@@ -1,102 +1,88 @@
 # Thermal Commons
 
-Inspect whole-building EnergyPlus scenarios using an official DOE Small Office model and Government of Canada Calgary weather. A full-year hourly calendar links modeled energy, zone temperatures, original weather records and native diagnostics. New simulations have bounded execution, cancellation, immutable accepted results and reproducible native evidence.
+Can you heat a house by pulling warmth out of freezing air? This lets you turn the weather down and find out, with real weather, real lab tests, and the bill at the end.
 
-The building is an adapted **U.S. reference model**, and the weather is a **composite typical year**. These are modeled design alternatives, not measured savings from a real Calgary property. Each scenario is independently autosized; capacities and assumptions are inspectable.
+![A gingerbread house, a heat pump and a candy cane thermometer going down to minus 23](docs/images/heatpump.webp)
 
-## Run
+**Try it:** download [warm/index.html](warm/index.html) and open it. It's one file and it works offline.
+
+## Too cold for a heat pump?
+
+Each gumdrop is a kilowatt of heat. Purple ones come out of the cold air for nothing, yellow ones are the electricity that fetches them, and red ones are the backup heater. Tell it how much gas you burn and it works out how leaky your house is, then runs a whole year, hour by hour.
+
+The same house, with an average pump, in four places:
+
+|  | Coldest hour | Heat from the pump | Heat for each unit of electricity | Days it needed help | CO₂ saved |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Calgary | −31° | 92% | 3.7 | 38 | 42% |
+| Chicago | −23° | 98% | 4.0 | 14 | 54% |
+| Golden, Colorado | −25° | 99% | 4.4 | 4 | 59% |
+| San Francisco | 2° | 100% | 7.1 | 0 | 75% |
+
+So the cold isn't really the problem. The price is: with gas as cheap as it is in Calgary, the pump there costs over twice as much to run. The page says what gas would have to cost for them to come out even, and when to switch from one to the other if you keep the furnace.
+
+The pumps are real. It uses 6,093 lab results from Europe's certification scheme, each measured in the cold, down to −22° for about half of them.
+
+## One office, every hour of a year
+
+The other half runs EnergyPlus, the simulator the US Department of Energy makes for real buildings, on a small office in Calgary. Change the lights or the draughts, run the year again, and look at any hour of it.
+
+![Gas used for heating in every hour of a year, with one day picked out below](docs/images/office.webp)
+
+| Version | Electricity, kWh a year | Gas, kWh a year |
+| --- | ---: | ---: |
+| As built | 63,843 | 29,251 |
+| Lights use 25% less | 58,995 | 31,173 |
+| 40% fewer draughts | 63,652 | 26,533 |
+| Both | 58,636 | 28,496 |
+
+Better lights save electricity but use more gas, because the old ones were helping to heat the place. That's the sort of thing you only see by running the whole building.
+
+There's a third page, at `/legacy/`, that shows heat spreading across a metal plate and races three ways of working it out.
+
+## Run it
+
+Python 3.13. Nothing to install just to look round.
 
 ```sh
 python serve.py --port 8920
 ```
 
-Open `http://127.0.0.1:8920`. Python 3.13 is tested; viewing retained evidence needs no packages, cloud account, API key or installed simulator. Four genuine native annual runs are included.
-
-- Select an accepted scenario and an hourly energy or zone-temperature field.
-- Click the calendar, use its arrow keys, or move the day control. **Calendar difference** subtracts the compatible baseline only in the calendar; daily bars and detail values remain absolute scenario values.
-- Open **Simulation & assumptions** for factors, source records, real floor geometry, equipment sizing and diagnostics.
-- Download exact original inputs, full scenario JSON, hourly CSV or compressed original native outputs and their manifest.
-- The preserved **Poisson field solver** is at `/legacy/`.
-
-To execute a new scenario, install the exact official portable EnergyPlus 26.2.0 runtime:
+Then open <http://127.0.0.1:8920>. To run your own versions of the office, get the simulator first (about 250 MB):
 
 ```sh
 python scripts/bootstrap_energyplus.py
-python serve.py --port 8920
 ```
-
-The bootstrap verifies the official archive's SHA-256, installs only under ignored `.runtime/`, and changes no system PATH. Windows x86-64 and Ubuntu 24.04 x86-64 are supported. The Windows download is about 255 MB. Retained annual runs took roughly 9–12 seconds and about 275 MiB peak working set on the local test machine; this is not a hardware-independent performance claim.
-
-A repeated identical input reuses its accepted run. Cancelling or failing a new simulation preserves previous accepted runs. See the [runbook](docs/RUNBOOK.md).
-
-## Executed results
-
-| Authored scenario | Electricity, kWh/year | Natural gas, kWh/year |
-| --- | ---: | ---: |
-| Baseline | 63,842.9 | 29,250.9 |
-| Lighting power −25% | 58,994.8 | 31,172.7 |
-| Conditioned-zone infiltration −40% | 63,652.2 | 26,533.0 |
-| Both changes | 58,635.9 | 28,496.4 |
-
-Lighting electricity falls exactly 25% under the same schedule, but gas heating increases because internal heat gains fall. Reduced infiltration slightly increases cooling electricity. No tariff, carbon, payback or observed savings figure is inferred.
-
-All retained runs have **two native warnings**, including an out-of-range intermediate psychrometric calculation. Full diagnostics remain visible and downloadable. Successful execution and accounting checks do not establish physical accuracy. The [model contract](docs/MODEL_CONTRACT.md) explains the controls, under-slab assumptions, independent autosizing, weather interpolation and fixed standard-time calendar.
-
-## Verification
-
-```sh
-npm ci
-npm test
-python -m unittest discover -s tests -p "test_*.py" -v
-python scripts/verify_reference.py
-python scripts/drill_native.py
-```
-
-The last command requires the simulator. The independent verifier imports no application analysis helpers: it checks original sources, authored input changes, **8,760 hours × 42 series × 4 scenarios**, the separate meter CSV, native SQLite, end-use conservation, annual summary rounding and the direct lighting relationship. It performs **3,328,800 numeric comparisons**. This is accounting/provenance verification, not an independent physics simulation.
-
-Python tests cover strict contracts, corrupted/truncated outputs, meter units, immutable artifacts, deadlines, cancellation and actual HTTP/legacy boundaries. The original 11 numerical JavaScript tests remain intact. Real native recovery evidence covers invalid-model failure, active-process cancellation, successful subsequent execution, idempotent reuse and abrupt owner death. [Validation](docs/VALIDATION.md) distinguishes executed checks, peer-review scope and hosted browser evidence.
-
-CI runs offline retained-data checks plus a fresh native run and recovery drill on Windows and Ubuntu. Its separate pinned Chromium workflow exercises real native execution, cache reuse, cancellation, independently verified downloads, mobile layout and the legacy worker. All three jobs passed in [run 46336847062](https://github.com/Michaelhoang8/thermal-commons/actions/runs/46336847062). [Hosted evidence](docs/CI.md) retains the original reports, screenshots, video and trace, including explicit limits on raw native files not uploaded by CI.
-
-## Sources
-
-The weather is **NRCan CWEC 2023, Calgary International A, station 3031092**, preserving 8,760 records, flags and selected month years. It joins representative months from nine years, not one continuous observed year. Contains information licensed under the Open Government Licence – Canada. The EnergyPlus input licence and local Gabarito/Recursive font OFLs remain separate from the application's MIT licence.
-
-[Provenance](docs/PROVENANCE.md) · [Source manifest](sources/manifest.json) · [Architecture](docs/ARCHITECTURE.md) · [Original solver documentation](docs/LEGACY.md)
-
-## Running-workflow screenshots
-
-[Watch the actual hosted workflow recording](evidence/ci/46336847062/browser-workflow.mp4) · [Hosted calendar PNG](evidence/ci/46336847062/actual-browser-workflow/calendar.png) · [Hosted mobile PNG](evidence/ci/46336847062/actual-browser-workflow/mobile.png)
-
-The following later mobile capture verifies the responsive day-profile correction: 12 px labels and a 335 × 190 chart, with five bounded hour ticks. Earlier captures and the original hosted recording remain unchanged and predate this visual correction. [Follow-up evidence](evidence/mobile-dayprofile-browser.json) · [Exact capture identity](docs/screenshots/mobile-dayprofile-manifest.json).
-
-![Responsive mobile day profile with readable labels](docs/screenshots/mobile-dayprofile.jpg)
-
-These are actual local browser captures. The custom scenario uses lighting factor **0.82** and infiltration factor **0.71**. Its downloaded JSON, all 8,760 CSV rows and every native archive member independently match the immutable accepted result. The later **0.83 / 0.71** attempt was cancelled without replacing that result.
-
-![Hourly energy calendar](docs/screenshots/calendar.jpg)
 
 <details>
-<summary>Calendar comparison, source inspection and simulation workflow</summary>
+<summary>Good to know</summary>
 
-![Calendar difference from the compatible baseline](docs/screenshots/delta.jpg)
+- The table uses a house that burns 120 GJ of gas a year in Calgary, 30 of it for hot water and cooking, with warm floors and a pump just big enough on its own at −12°. Move it somewhere warmer and it burns less. CO₂ uses Alberta's grid everywhere, 335 g a kWh, to keep it fair.
+- Prices start at 12¢ a kWh and $4.50 a gigajoule. That's the energy alone, without delivery, so change them to yours.
+- These pumps heat water for floors or radiators. Ones that blow warm air are tested differently and aren't in here.
+- A pump is switched off below the coldest temperature it was tested at. Many real ones carry on.
+- Weather files are typical years made of real months. A bad winter gets colder.
+- Nobody built the office. It's a standard one used for comparing, so there's no real bill to check it against. EnergyPlus gave two warnings on every run, and the page shows them.
 
-![Selected winter hour with absolute scenario and source weather values](docs/screenshots/selected-hour.jpg)
-
-![Building geometry, assumptions and equipment sizing](docs/screenshots/building.jpg)
-
-![Original reference-building and typical-year weather sources](docs/screenshots/source.jpg)
-
-![Retained native warnings and diagnostics](docs/screenshots/diagnostics.jpg)
-
-![Accepted custom EnergyPlus scenario](docs/screenshots/scenario.jpg)
-
-![Cancelled attempt with the previous accepted result retained](docs/screenshots/cancellation.jpg)
-
-![Mobile hourly calendar](docs/screenshots/mobile.jpg)
-
-![Preserved Poisson solver and convergence comparison](docs/screenshots/legacy.jpg)
+More detail: [how the office is set up](docs/MODEL_CONTRACT.md), [how the app works](docs/ARCHITECTURE.md), [running it](docs/RUNBOOK.md), [where everything came from](docs/PROVENANCE.md), [the metal plate](docs/LEGACY.md).
 
 </details>
 
-[Capture manifest](docs/screenshots/manifest.json) · [Browser workflow record](evidence/browser-session.json) · [JSON/CSV reconciliation](evidence/browser-download-verification.json) · [Native archive reconciliation](evidence/browser-native-verification.json) · [Cancellation reconciliation](evidence/browser-cancellation-verification.json)
+## Checking it
+
+```sh
+node --test tests/*.js warm/*.js
+python warm/check_year.py
+python -m unittest discover -s tests -p "test_*.py"
+python scripts/verify_reference.py
+```
+
+- Every lab sheet also has the lab's own score for a whole cold year. Working that score out again from the few points on the sheet gets the middle one to within 1%, and 87 in 100 to within 2%.
+- A second program, written separately, redoes 40 random years straight from the weather file and gets the same totals.
+- Every hour, the heat that comes in is exactly the heat that leaks out.
+- For the office, another script that shares no code with the app adds up all 8,760 hours again from EnergyPlus's own files.
+- Stopping a run halfway never loses the last good one.
+
+## Licences
+
+Code: [MIT](LICENSE). Calgary weather: Natural Resources Canada, Open Government Licence. Other weather and the office: US Department of Energy, with EnergyPlus. Pump tests: Heat Pump Keymark sheets collected by [hplib](https://github.com/FZJ-IEK3-VSA/hplib), CC BY 4.0. Fonts: Leckerli One and M PLUS Rounded, OFL. [Details](docs/PROVENANCE.md).

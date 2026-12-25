@@ -1,8 +1,6 @@
-# Thermal Commons
+# How heat spreads
 
 A scientific-computing workbench for steady-state Poisson fields on a unit square. Set boundary temperatures, paint interior constraints or source patches, compare three stationary solvers, and inspect convergence rather than trusting a heatmap alone.
-
-![Heat field and solver comparison](workbench.png)
 
 ## Run
 

@@ -3,41 +3,42 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Thermal Commons</title>
+    <title>One office, every hour of a year</title>
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
     <header class="app-header">
-      <a class="wordmark" href="/">Thermal Commons<span>Building simulation</span></a
-      ><label class="run-label"
-        >Accepted scenario<select id="run" disabled aria-label="Accepted scenario"></select></label
-      ><button id="open-panel" disabled>Simulation &amp; assumptions</button>
+      <h1>One office, every hour of a year</h1>
+      <p>
+        A small office on paper, in typical Calgary weather. Change the lights or seal the draughts,
+        run the whole year again, and see what it does to the bills.
+      </p>
+      <nav>
+        <a class="go" href="/warm">Too cold for a heat pump?</a
+        ><a href="/legacy/">How heat spreads</a>
+      </nav>
     </header>
     <main>
-      <section class="study-title">
-        <div>
-          <p class="eyebrow">CALGARY · CWEC TYPICAL YEAR</p>
-          <h1>Hourly energy</h1>
-        </div>
-        <div class="study-context">
-          <span>DOE Small Office · <b id="area">511.16</b> m²</span
-          ><span>Reference model · modeled outcomes</span>
-        </div>
-      </section>
-      <div id="notice" role="status" aria-live="polite">Loading verified simulation…</div>
-      <section class="calendar-shell" aria-label="Annual hourly energy calendar">
+      <div class="pick">
+        <label class="run-label"
+          >Showing<select id="run" disabled aria-label="Showing"></select></label
+        ><button id="open-panel" class="primary" disabled>Change something</button>
+      </div>
+      <div id="notice" role="status" aria-live="polite">Loading the year</div>
+      <section class="calendar-shell" aria-label="Every hour of the year">
         <div class="calendar-tools">
           <label
-            >Hourly field<select id="metric" disabled>
-              <option value="Heating:NaturalGas">Space heating · natural gas</option>
-              <option value="Cooling:Electricity">Space cooling · electricity</option>
-              <option value="Electricity:Facility">Facility electricity</option>
-              <option value="NaturalGas:Facility">Facility natural gas</option>
-              <option value="CORE_ZN:Zone Mean Air Temperature">Core zone air temperature</option>
+            >Show<select id="metric" disabled>
+              <option value="Heating:NaturalGas">Gas for heating</option>
+              <option value="Cooling:Electricity">Electricity for cooling</option>
+              <option value="Electricity:Facility">All the electricity</option>
+              <option value="NaturalGas:Facility">All the gas</option>
+              <option value="CORE_ZN:Zone Mean Air Temperature">
+                How warm it is in the middle
+              </option>
             </select></label
           ><label class="toggle"
-            ><input id="difference" type="checkbox" disabled /> Calendar difference from
-            baseline</label
+            ><input id="difference" type="checkbox" disabled /> Only what changed</label
           >
           <div class="legend">
             <span id="scale-min">0</span><i id="gradient"></i><span id="scale-max">…</span
@@ -53,20 +54,17 @@
             id="calendar"
             tabindex="0"
             role="img"
-            aria-label="Hourly calendar. Click an hour, or use the arrow keys to inspect adjacent hours."
+            aria-label="Every hour of the year. Press on one, or use the arrow keys."
           ></canvas>
         </div>
         <div class="calendar-foot">
-          <span>365 days · 8,760 hourly intervals</span
-          ><span>Fixed UTC−07 · no daylight saving</span
-          ><button id="show-weather">Weather source</button>
+          <span>Midnight at the top, midnight at the bottom. 8,760 hours.</span
+          ><button id="show-weather">About the weather</button>
         </div>
       </section>
       <div class="annual-row">
-        <span>Annual electricity <strong id="electric-total">—</strong> kWh</span
-        ><span>Annual natural gas <strong id="gas-total">—</strong> kWh</span
-        ><span>Native diagnostics <button id="warnings">—</button></span
-        ><span id="comparison-note"></span>
+        <span><strong id="electric-total"></strong> kWh of electricity</span
+        ><span><strong id="gas-total"></strong> kWh of gas</span><span id="comparison-note"></span>
       </div>
       <section class="detail-grid">
         <div class="day-section">
@@ -79,58 +77,56 @@
                 min="0"
                 max="364"
                 value="0"
-                aria-label="Day of model year"
+                aria-label="Day of the year"
             /></label>
           </div>
           <svg
             id="day-profile"
             viewBox="0 0 760 190"
             role="img"
-            aria-label="Selected day hourly energy"
+            aria-label="Energy each hour of that day"
           ></svg>
           <div class="profile-key">
-            <span class="gas-key">Natural gas</span><span class="electric-key">Electricity</span
-            ><span>kWh in each hour</span>
+            <span class="gas-key">Gas</span><span class="electric-key">Electricity</span
+            ><span>kWh each hour</span>
           </div>
         </div>
         <div class="hour-section">
           <div class="section-head">
-            <h2 id="hour-title">Hour ending 01:00</h2>
+            <h2 id="hour-title">Up to 01:00</h2>
             <span id="source-year"></span>
           </div>
           <dl id="hour-values"></dl>
-          <button id="open-building">Inspect building &amp; zones</button>
+          <button id="open-building">See the building</button>
         </div>
       </section>
       <footer>
-        <span id="run-hash">Accepted run —</span>
+        <span id="run-hash"></span>
         <nav>
-          <a id="download-json" href="#">Scenario JSON</a
-          ><a id="download-csv" href="#">Hourly CSV</a
-          ><a id="download-native" href="#">Native evidence</a
-          ><a href="/legacy/">Poisson field solver</a>
+          <a id="download-json" href="#">Save the numbers</a
+          ><a id="download-csv" href="#">Save every hour</a
+          ><a id="download-native" href="#">Save everything EnergyPlus wrote</a>
         </nav>
       </footer>
     </main>
     <dialog id="panel" aria-labelledby="panel-title">
       <div class="panel-head">
-        <h2 id="panel-title">Simulation</h2>
-        <button id="close-panel" aria-label="Close simulation panel">Close</button>
+        <h2 id="panel-title">Change something</h2>
+        <button id="close-panel" aria-label="Close">Close</button>
       </div>
-      <div class="panel-tabs" role="tablist" aria-label="Simulation views">
-        <button data-tab="scenario" role="tab" aria-selected="true">Scenario</button
+      <div class="panel-tabs" role="tablist" aria-label="More about it">
+        <button data-tab="scenario" role="tab" aria-selected="true">Change</button
         ><button data-tab="building" role="tab" aria-selected="false">Building</button
-        ><button data-tab="source" role="tab" aria-selected="false">Source</button
-        ><button data-tab="diagnostics" role="tab" aria-selected="false">Diagnostics</button>
+        ><button data-tab="source" role="tab" aria-selected="false">Weather</button
+        ><button data-tab="diagnostics" role="tab" aria-selected="false">Checks</button>
       </div>
       <section id="tab-scenario" class="panel-view">
         <p>
-          Lighting and infiltration changes apply to the five conditioned zones. The attic and
-          schedules remain fixed.
+          1 is how it was built. 0.75 is a quarter less. It takes about ten seconds to run a year.
         </p>
         <form id="scenario-form">
           <label
-            >Lighting factor<input
+            >Power the lights use<input
               id="lighting"
               name="lighting"
               type="number"
@@ -140,7 +136,7 @@
               value="0.75"
               required /></label
           ><label
-            >Infiltration factor<input
+            >Draughts<input
               id="infiltration"
               name="infiltration"
               type="number"
@@ -151,79 +147,75 @@
               required
           /></label>
           <div class="preset-row">
-            <button type="button" data-preset="baseline">Baseline</button
-            ><button type="button" data-preset="lighting">Lighting</button
-            ><button type="button" data-preset="envelope">Infiltration</button
-            ><button type="button" data-preset="combined">Combined</button>
+            <button type="button" data-preset="baseline">As built</button
+            ><button type="button" data-preset="lighting">Better lights</button
+            ><button type="button" data-preset="envelope">Fewer draughts</button
+            ><button type="button" data-preset="combined">Both</button>
           </div>
           <div class="run-actions">
-            <button class="primary" id="submit" type="submit">Run scenario</button
-            ><button id="cancel" type="button" disabled>Cancel simulation</button>
+            <button class="primary" id="submit" type="submit">Run the year</button
+            ><button id="cancel" type="button" disabled>Stop</button>
           </div>
         </form>
-        <p id="job-status" role="status">Accepted runs remain available while a simulation runs.</p>
-        <h3>Comparison contract</h3>
+        <p id="job-status" role="status">You can keep looking around while it runs.</p>
+        <h3>Is it fair?</h3>
         <p>
-          Every scenario is autosized using the same Calgary design days. Equipment sizes may
-          change. This is a design comparison, not a prediction of savings from an installed
-          retrofit.
+          Each version gets a furnace and air conditioner sized to suit it, so it’s like comparing
+          two new buildings. Doing up an old one would save a different amount.
         </p>
         <div id="history"></div>
       </section>
       <section id="tab-building" class="panel-view" hidden>
-        <svg
-          id="building"
-          viewBox="0 0 440 310"
-          role="img"
-          aria-label="Conditioned floor zones from the reference model geometry"
-        ></svg>
+        <svg id="building" viewBox="0 0 440 310" role="img" aria-label="The floor plan"></svg>
         <div id="zone-list"></div>
-        <h3>Common assumptions</h3>
+        <h3>What’s the same every time</h3>
         <ul>
           <li>
-            U.S. 2004 DOE reference office adapted to Calgary weather; no measured building
-            calibration.
+            It’s the US Department of Energy’s standard small office from 2004. Nobody built it, so
+            there’s no real bill to check against.
           </li>
-          <li>Reference fabric, schedules, gas furnace and DX cooling model retained.</li>
-          <li>Authored controls: 10°C compressor lockout and differential dry-bulb economizer.</li>
-          <li>Original under-slab temperatures retained as an explicit boundary assumption.</li>
-          <li>Sunday-start model year 2017; U.S. holidays and daylight-saving rules removed.</li>
+          <li>The same walls, opening hours, gas furnace and air conditioner.</li>
+          <li>
+            The air conditioner stays off below 10°C, and it uses cool outside air when it can.
+          </li>
+          <li>The ground under it is as warm as in the original, which is a bit warm for here.</li>
+          <li>The year starts on a Sunday. No holidays, and the clocks never change.</li>
         </ul>
         <details>
-          <summary>Autosized equipment</summary>
+          <summary>How big the equipment is</summary>
           <div id="capacities"></div>
         </details>
       </section>
       <section id="tab-source" class="panel-view" hidden>
-        <h3>NRCan CWEC 2023</h3>
+        <h3>A typical year</h3>
         <p>
-          The typical year joins twelve selected months from different years. Values near month
-          boundaries are smoothed by the publisher. These are not observations from one continuous
-          year.
+          It’s twelve real months from different years, each picked because it was ordinary, with
+          the joins smoothed over. Natural Resources Canada put it together.
         </p>
         <dl id="weather-source"></dl>
         <p>
-          EPW endpoint temperatures differ from EnergyPlus hourly averages because the engine
-          interpolates weather at its six timesteps per hour.
+          The simulator works in ten-minute steps, so its average for an hour is a little different
+          from the reading on the hour.
         </p>
         <div class="source-links">
-          <a href="/source/weather.epw">Original EPW</a
-          ><a href="/source/design.ddy">Original design days</a
-          ><a href="/source/model.idf">Original DOE model</a>
+          <a href="/source/weather.epw">The weather file</a
+          ><a href="/source/design.ddy">The coldest and hottest days</a
+          ><a href="/source/model.idf">The original office</a>
         </div>
         <p>
           <a href="https://open.canada.ca/data/en/dataset/55438acb-aa67-407a-9fdb-1cb21eb24e28"
-            >Government dataset and licence</a
+            >Where it came from</a
           >
         </p>
         <pre id="source-hash"></pre>
       </section>
       <section id="tab-diagnostics" class="panel-view" hidden>
-        <h3>Native execution &amp; reconciliation</h3>
+        <h3>Does it add up?</h3>
         <dl id="checks"></dl>
+        <p><button id="warnings" type="button"></button></p>
         <p>
-          Successful execution and accounting checks do not establish physical accuracy.
-          Reference-model warnings remain part of the evidence.
+          Adding up only shows the sums are right, not that a real office would do this. The
+          simulator’s own warnings are below, all of them.
         </p>
         <pre id="diagnostics"></pre>
       </section>

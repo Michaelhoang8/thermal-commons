@@ -291,7 +291,7 @@ class HttpTests(unittest.TestCase):
         self.assertEqual((get_status, head_status), (200, 200))
         self.assertEqual(head_body, b"")
         self.assertEqual(int(head_headers["Content-Length"]), len(body))
-        self.assertIn(b"legacy-theme.css", body)
+        self.assertIn(b"How heat spreads", body)
         self.assertEqual(self.request("GET", "/legacy")[0], 308)
 
     def test_static_scope_excludes_runtime_sources(self):

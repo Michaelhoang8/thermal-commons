@@ -16,6 +16,11 @@ from .contracts import ROOT, SCENARIOS, canonical, decode, sha, source_snapshot
 from .report import weather
 
 
+APP_RULES = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+# The heat pump page is one closed file: everything it needs is inside it, and it can't fetch anything.
+PAGE_RULES = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; frame-ancestors 'none'"
+
+
 class Server(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = True
@@ -57,6 +62,7 @@ class Handler(BaseHTTPRequestHandler):
         body,
         content_type="application/json; charset=utf-8",
         filename=None,
+        rules=APP_RULES,
     ):
         if not isinstance(body, bytes):
             body = canonical(body)
@@ -68,7 +74,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header(
             "Content-Security-Policy",
-            "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+            rules,
         )
         if filename:
             self.send_header("Content-Disposition", f'attachment; filename="{filename}"')
@@ -205,6 +211,13 @@ class Handler(BaseHTTPRequestHandler):
                     "application/octet-stream",
                     Path(key).name,
                 )
+            elif path == "/warm":
+                self.send(
+                    200,
+                    (ROOT / "warm/index.html").read_bytes(),
+                    "text/html; charset=utf-8",
+                    rules=PAGE_RULES,
+                )
             elif path == "/legacy":
                 self.send_response(308)
                 self.send_header("Location", "/legacy/")
@@ -221,11 +234,6 @@ class Handler(BaseHTTPRequestHandler):
                 }:
                     raise KeyError("Unknown legacy asset")
                 raw = (ROOT / name).read_bytes()
-                if name == "index.html":
-                    raw = raw.replace(
-                        b"</head>",
-                        b'<link rel="stylesheet" href="/legacy-theme.css"></head>',
-                    )
                 content_type = (
                     "text/javascript"
                     if name.endswith(".js")
@@ -240,12 +248,14 @@ class Handler(BaseHTTPRequestHandler):
                 if (
                     not file.is_relative_to((ROOT / "web").resolve())
                     or not file.is_file()
-                    or file.suffix not in (".html", ".css", ".js", ".ttf")
+                    or file.suffix not in (".html", ".css", ".js", ".woff2")
                 ):
                     raise KeyError("Unknown asset")
                 content_type = (
                     "text/javascript"
                     if file.suffix == ".js"
+                    else "font/woff2"
+                    if file.suffix == ".woff2"
                     else mimetypes.guess_type(file.name)[0] or "application/octet-stream"
                 )
                 if file.suffix in (".html", ".css", ".js"):

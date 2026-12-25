@@ -1,7 +1,7 @@
 import { example, validate, assemble, gridCSV, DEFAULT_SETTINGS } from './core.js';
 const $ = (id) => document.getElementById(id),
-  names = { jacobi: 'Jacobi', gs: 'Gauss–Seidel', sor: 'SOR' },
-  colors = { jacobi: '#4e8298', gs: '#a45b39', sor: '#706d3f' };
+  names = { jacobi: 'Last time’s numbers', gs: 'Newest numbers', sor: 'Overshoot' },
+  colors = { jacobi: '#7a3fb8', gs: '#e8a800', sor: '#d0213a' };
 let scene = example(),
   results = [],
   selected = 0,
@@ -17,7 +17,7 @@ function status(text) {
   $('settings-status').textContent = text;
 }
 function number(id) {
-  if (!$(id).value.trim()) throw Error('Fill all numeric settings.');
+  if (!$(id).value.trim()) throw Error('Fill in all the numbers.');
   return Number($(id).value);
 }
 function settings() {
@@ -70,11 +70,11 @@ function invalidate() {
 }
 function color(value, min, max) {
   const stops = [
-      [40, 64, 90],
-      [72, 140, 154],
-      [229, 202, 131],
-      [198, 96, 53],
-      [101, 42, 42],
+      [122, 63, 184],
+      [111, 168, 224],
+      [255, 255, 255],
+      [255, 198, 46],
+      [208, 33, 58],
     ],
     t = max === min ? 0.5 : Math.max(0, Math.min(1, (value - min) / (max - min))),
     position = t * 4,
@@ -85,7 +85,7 @@ function color(value, min, max) {
 function drawIsotherms(ctx, values, n, min, max) {
   if (max === min) return;
   const cell = 630 / n;
-  ctx.strokeStyle = '#fff8e7';
+  ctx.strokeStyle = '#3d1c08';
   ctx.globalAlpha = 0.5;
   ctx.lineWidth = 1;
   for (let level = 1; level < 10; level++) {
@@ -142,12 +142,12 @@ function draw() {
       ctx.fillRect(x * cell, y * cell, cell + 0.5, cell + 0.5);
     }
   if (current && $('isotherms').checked) drawIsotherms(ctx, values, n, min, max);
-  ctx.strokeStyle = '#fff9ed';
+  ctx.strokeStyle = '#3d1c08';
   ctx.lineWidth = 1.5;
   for (const pin of scene.pins)
     ctx.strokeRect((pin.x + 0.2) * cell, (pin.y + 0.2) * cell, 0.6 * cell, 0.6 * cell);
   for (const patch of scene.sources) {
-    ctx.fillStyle = '#fff9ed';
+    ctx.fillStyle = '#3d1c08';
     ctx.beginPath();
     ctx.arc(
       (patch.x + 0.5) * cell,
@@ -161,8 +161,8 @@ function draw() {
   $('minimum').textContent = min.toFixed(2);
   $('maximum').textContent = max.toFixed(2);
   $('view-label').textContent = current
-    ? `${names[current.settings.method]} · ${current.converged ? 'converged' : 'iteration limit'}`
-    : 'Initial guess · unsolved';
+    ? `${names[current.settings.method]}: ${current.converged ? 'settled' : 'gave up'}`
+    : 'Just a guess so far';
   for (const id of ['x', 'y']) $(id).max = n - 1;
   inspect();
 }
@@ -171,13 +171,13 @@ function inspect() {
     y = Number($('y').value),
     n = scene.size;
   if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= n || y >= n) {
-    $('probe').textContent = 'Select an integer coordinate inside the grid.';
+    $('probe').textContent = 'That’s off the grid.';
     return;
   }
   const r = results[selected] || assemble(scene),
     i = y * n + x;
   $('probe').textContent =
-    `(${x}, ${y}) · T ${r.values[i].toFixed(5)} · ${r.fixed[i] ? 'fixed temperature' : `source ${r.source[i].toFixed(2)}`} · ${results.length ? 'solved iterate' : 'initial guess'}`;
+    `Square ${x}, ${y} is at ${r.values[i].toFixed(2)}°${r.fixed[i] ? ', pinned there' : r.source[i] ? `, with a heater of ${r.source[i].toFixed(1)}` : ''}.`;
 }
 function cellTool() {
   try {
@@ -187,13 +187,13 @@ function cellTool() {
       n = scene.size,
       tool = $('tool').value;
     if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= n || y >= n)
-      throw Error('Select an integer cell inside the grid.');
+      throw Error('That’s off the grid.');
     if (tool === 'inspect') {
       inspect();
       return;
     }
     if (x === 0 || y === 0 || x === n - 1 || y === n - 1)
-      throw Error('Use the boundary controls to edit edge cells.');
+      throw Error('Use the boxes round the outside for the edges.');
     const candidate = structuredClone(scene);
     candidate.pins = candidate.pins.filter((p) => p.x !== x || p.y !== y);
     candidate.sources = candidate.sources.filter((p) => p.x !== x || p.y !== y);
@@ -202,7 +202,7 @@ function cellTool() {
     scene = validate(candidate, clean.settings).scene;
     invalidate();
     draw();
-    status('Cell updated. Solve again to compute the new field.');
+    status('Added. Press Work it out.');
   } catch (e) {
     status(e.message);
   }
@@ -226,7 +226,7 @@ function renderResults() {
     const exponent = low + ((high - low) * i) / 4,
       y = 205 - (170 * i) / 4;
     fragment.append(
-      svg('line', { x1: 65, x2: 875, y1: y, y2: y, stroke: '#dfccb8' }),
+      svg('line', { x1: 65, x2: 875, y1: y, y2: y, stroke: '#3d1c0833' }),
       svg('text', { x: 6, y: y + 3 }, `1e${exponent.toFixed(1)}`),
       svg('text', { x: 65 + (810 * i) / 4, y: 228 }, Math.round((maxIterations * i) / 4)),
     );
@@ -255,11 +255,11 @@ function renderResults() {
         names[r.settings.method],
         r.iterations,
         r.residual.toExponential(3),
-        r.converged ? 'Converged' : 'Iteration limit',
+        r.converged ? 'Yes' : 'Gave up',
       ])
         row.append(el('td', value));
       const cell = el('td'),
-        button = el('button', 'View field');
+        button = el('button', 'Show');
       button.addEventListener('click', () => {
         selected = index;
         draw();
@@ -287,7 +287,7 @@ function run(compare = false) {
   worker = current;
   $('solve').disabled = $('compare').disabled = true;
   $('cancel').disabled = false;
-  status('Iterating the field…');
+  status('Working it out');
   current.onmessage = ({ data }) => {
     if (ticket !== revision) return;
     current.terminate();
@@ -305,13 +305,15 @@ function run(compare = false) {
     );
     renderResults();
     status(
-      `${results.filter((r) => r.converged).length} of ${results.length} methods met the residual tolerance · ${data.milliseconds.toFixed(1)} ms total. Colors rescale to each displayed field.`,
+      results.every((r) => r.converged)
+        ? ''
+        : 'It gave up before it settled. Raise the limit in Settings.',
     );
   };
   current.onerror = () => {
     if (ticket !== revision) return;
     invalidate();
-    status('Solver worker failed. Try again.');
+    status('It stopped partway. Try again.');
   };
   current.postMessage({ ...input, compare });
 }
@@ -332,7 +334,7 @@ for (const id of [
     try {
       read();
       draw();
-      status('Settings changed. Solve to update the field.');
+      status('Press Work it out to see the change.');
     } catch (e) {
       status(e.message);
     }
@@ -347,7 +349,7 @@ $('compare').addEventListener('click', () => run(true));
 $('cancel').addEventListener('click', () => {
   invalidate();
   draw();
-  status('Solve cancelled.');
+  status('Stopped.');
 });
 $('cell').addEventListener('click', cellTool);
 $('field').addEventListener('click', (event) => {
@@ -410,7 +412,7 @@ $('import').addEventListener('change', async () => {
   invalidate();
   const ticket = revision;
   try {
-    if (file.size > 300000) throw Error('Experiment files are limited to 300 KB.');
+    if (file.size > 300000) throw Error('That file’s too big.');
     const value = JSON.parse(await file.text());
     if (
       !value ||
@@ -418,7 +420,7 @@ $('import').addEventListener('change', async () => {
       !Object.hasOwn(value, 'scene') ||
       !Object.hasOwn(value, 'settings')
     )
-      throw Error('Experiment needs scene and settings only.');
+      throw Error('That doesn’t look like one saved from here.');
     const clean = validate(value.scene, value.settings);
     if (ticket !== revision) return;
     scene = clean.scene;
@@ -426,7 +428,7 @@ $('import').addEventListener('change', async () => {
     draw();
     run();
   } catch (e) {
-    if (ticket === revision) status(`Import rejected: ${e.message}`);
+    if (ticket === revision) status(e.message);
   } finally {
     $('import').value = '';
   }

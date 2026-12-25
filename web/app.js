@@ -47,12 +47,12 @@ function title(parameters) {
   );
   return known
     ? {
-        baseline: 'Baseline',
-        lighting: 'Lighting −25%',
-        envelope: 'Infiltration −40%',
-        combined: 'Lighting + infiltration',
+        baseline: 'As built',
+        lighting: 'Better lights',
+        envelope: 'Fewer draughts',
+        combined: 'Better lights and fewer draughts',
       }[known[0]]
-    : `Lighting ${number(parameters.lighting, 2)} · infiltration ${number(parameters.infiltration, 2)}`;
+    : `Lights ${number(parameters.lighting, 2)}, draughts ${number(parameters.infiltration, 2)}`;
 }
 function compatible(left, right) {
   return ['implementation', 'source_files', 'conversion_sha256', 'tool'].every(
@@ -76,20 +76,14 @@ async function selectRun(id) {
     $('run').value = id;
     $('difference').disabled = !baseline || !compatible(report, baseline);
     if ($('difference').disabled) $('difference').checked = false;
-    $('electric-total').textContent = number(report.totals_kwh['Electricity:Facility']);
-    $('gas-total').textContent = number(report.totals_kwh['NaturalGas:Facility']);
-    $('warnings').textContent = `${report.diagnostics.warning_count} warnings · 0 severe`;
-    $('area').textContent = number(
-      report.zones.filter((z) => z.name !== 'ATTIC').reduce((a, b) => a + b.area_m2, 0),
-      2,
-    );
-    $('run-hash').textContent = `Run ${id.slice(0, 12)}`;
+    $('electric-total').textContent = number(report.totals_kwh['Electricity:Facility'], 0);
+    $('gas-total').textContent = number(report.totals_kwh['NaturalGas:Facility'], 0);
+    $('warnings').textContent = `Read its ${report.diagnostics.warning_count} warnings`;
+    $('run-hash').textContent = 'Worked out by EnergyPlus, the US Department of Energy’s simulator';
     $('download-json').href = `/api/runs/${id}?download=1`;
     $('download-csv').href = `/api/runs/${id}/hourly.csv`;
     $('download-native').href = `/api/runs/${id}/archive.zip`;
-    notice(
-      `${title(report.parameters)} · native EnergyPlus 26.2 · accepted with ${report.diagnostics.warning_count} disclosed model warnings`,
-    );
+    notice('');
     draw();
     details();
     renderPanel();
@@ -114,15 +108,15 @@ function metricValues() {
 function color(value, min, max, difference) {
   const stops = difference
     ? [
-        [93, 161, 170],
-        [35, 39, 42],
-        [234, 141, 100],
+        [31, 122, 85],
+        [255, 255, 255],
+        [208, 33, 58],
       ]
     : [
-        [26, 43, 47],
-        [62, 122, 122],
-        [220, 182, 113],
-        [222, 112, 78],
+        [255, 255, 255],
+        [255, 198, 46],
+        [208, 33, 58],
+        [122, 63, 184],
       ];
   const t =
     max === min ? 0 : Math.max(0, Math.min(1, (value - min) / (max - min))) * (stops.length - 1);
@@ -149,11 +143,11 @@ function draw() {
   $('scale-max').textContent = number(max, 1);
   $('unit').textContent = unit;
   $('gradient').style.background = difference
-    ? 'linear-gradient(90deg,#5da1aa,#23272a,#ea8d64)'
+    ? 'linear-gradient(90deg,#1f7a55,#ffffff,#d0213a)'
     : '';
   $('comparison-note').textContent = difference
-    ? `Calendar: ${title(report.parameters)} minus baseline · details are absolute`
-    : 'Each field uses its own displayed scale';
+    ? 'Red is more than as built, green is less. The rest of the page still shows the full amounts.'
+    : '';
   const dx = rect.width / 365,
     dy = rect.height / 24;
   for (let d = 0; d < 365; d++)
@@ -161,7 +155,7 @@ function draw() {
       context.fillStyle = color(values[d * 24 + h], min, max, difference);
       context.fillRect(d * dx, h * dy, dx + 0.25, dy + 0.25);
     }
-  context.strokeStyle = '#15171980';
+  context.strokeStyle = '#3d1c0855';
   context.lineWidth = 1;
   let day = 0;
   for (const n of days) {
@@ -173,12 +167,12 @@ function draw() {
   }
   const d = Math.floor(selected / 24),
     h = selected % 24;
-  context.strokeStyle = '#fff5df';
+  context.strokeStyle = '#3d1c08';
   context.lineWidth = 1.5;
   context.strokeRect(Math.max(1, d * dx), Math.max(1, h * dy), Math.max(2, dx), dy);
   canvas.setAttribute(
     'aria-label',
-    `${report.hour_labels[selected]}, ${number(values[selected], 3)} ${unit}. Use arrow keys to inspect adjacent hours.`,
+    `${report.hour_labels[selected]}, ${number(values[selected], 3)} ${unit}. Use the arrow keys to move.`,
   );
   drawDay();
 }
@@ -216,16 +210,16 @@ function drawDay() {
         x2: left + width,
         y1: y,
         y2: y,
-        stroke: '#414747',
+        stroke: '#3d1c0833',
         'stroke-width': '.7',
       }),
     );
     const text = svgNode('text', {
       x: 1,
       y: y + 4,
-      fill: '#b6b5af',
+      fill: '#3d1c08',
       'font-size': 12,
-      'font-family': 'Gabarito',
+      'font-family': 'Round',
     });
     text.textContent = number(max * fraction, 0);
     svg.append(text);
@@ -234,7 +228,7 @@ function drawDay() {
     const x = left + h * step + (step - groupWidth) / 2;
     if (h === selected % 24)
       svg.append(
-        svgNode('rect', { x: left + h * step, y: 8, width: step, height: 155, fill: '#ffffff08' }),
+        svgNode('rect', { x: left + h * step, y: 8, width: step, height: 155, fill: '#ffd9e0' }),
       );
     svg.append(
       svgNode('rect', {
@@ -242,7 +236,7 @@ function drawDay() {
         y: bottom - (gas[h] / max) * 135,
         width: barWidth,
         height: Math.max(0.5, (gas[h] / max) * 135),
-        fill: '#eea176',
+        fill: '#d0213a',
       }),
     );
     svg.append(
@@ -251,7 +245,7 @@ function drawDay() {
         y: bottom - (electric[h] / max) * 135,
         width: barWidth,
         height: Math.max(0.5, (electric[h] / max) * 135),
-        fill: '#81c7be',
+        fill: '#e8a800',
       }),
     );
     if (h % 6 === 0 || h === 23) {
@@ -260,9 +254,9 @@ function drawDay() {
         y: 184,
         'text-anchor': h === 0 ? 'start' : h === 23 ? 'end' : 'middle',
         class: 'hour-tick',
-        fill: '#b6b5af',
+        fill: '#3d1c08',
         'font-size': 12,
-        'font-family': 'Gabarito',
+        'font-family': 'Round',
       });
       label.textContent = `${String(h + 1).padStart(2, '0')}:00`;
       svg.append(label);
@@ -279,31 +273,31 @@ function details() {
     day: 'numeric',
     timeZone: 'UTC',
   });
-  $('hour-title').textContent = `Hour ending ${String((selected % 24) + 1).padStart(2, '0')}:00`;
-  $('source-year').textContent = `Weather month: ${weather.hourly[selected].source_year}`;
+  $('hour-title').textContent = `Up to ${String((selected % 24) + 1).padStart(2, '0')}:00`;
+  $('source-year').textContent = `Weather from ${weather.hourly[selected].source_year}`;
   const values = $('hour-values');
   values.replaceChildren();
   pair(
     values,
-    'Space heating · gas',
+    'Gas for heating',
     `${number(report.series['Heating:NaturalGas'].values[selected] / 3_600_000, 3)} kWh`,
   );
   pair(
     values,
-    'Space cooling · electricity',
+    'Electricity for cooling',
     `${number(report.series['Cooling:Electricity'].values[selected] / 3_600_000, 3)} kWh`,
   );
   pair(
     values,
-    'Core zone · hourly mean',
+    'In the middle of the office',
     `${number(report.series['CORE_ZN:Zone Mean Air Temperature'].values[selected], 2)} °C`,
   );
   pair(
     values,
-    'Outdoor · simulated mean',
+    'Outside, on average',
     `${number(report.series['Environment:Site Outdoor Air Drybulb Temperature'].values[selected], 2)} °C`,
   );
-  pair(values, 'Outdoor · EPW endpoint', `${number(weather.hourly[selected].dry_bulb_c, 1)} °C`);
+  pair(values, 'Outside, on the hour', `${number(weather.hourly[selected].dry_bulb_c, 1)} °C`);
 }
 function chooseHour(index) {
   selected = Math.max(0, Math.min(8759, index));
@@ -318,10 +312,10 @@ function openPanel(tab = 'scenario') {
     view.hidden = view.id !== `tab-${tab}`;
   });
   $('panel-title').textContent = {
-    scenario: 'Simulation',
-    building: 'Reference building',
-    source: 'Source weather',
-    diagnostics: 'Native diagnostics',
+    scenario: 'Change something',
+    building: 'The building',
+    source: 'The weather',
+    diagnostics: 'Checks',
   }[tab];
   if (!$('panel').open) $('panel').showModal();
 }
@@ -332,8 +326,8 @@ function renderPanel() {
   for (const item of meta.runs) {
     const row = el('div', '', 'history-row'),
       label = el('div', title(item.parameters));
-    label.append(el('span', `${item.run_id.slice(0, 10)} · ${item.warning_count} warnings`));
-    const button = el('button', item.run_id === report.run_id ? 'Selected' : 'View');
+    label.append(el('span', ''));
+    const button = el('button', item.run_id === report.run_id ? 'Showing' : 'Show');
     button.disabled = item.run_id === report.run_id;
     button.addEventListener('click', () => selectRun(item.run_id));
     row.append(label, button);
@@ -342,27 +336,27 @@ function renderPanel() {
   $('diagnostics').textContent = report.diagnostics.native_text;
   const checks = $('checks');
   checks.replaceChildren();
-  pair(checks, 'Native process', `${number(report.measurements.elapsed_seconds, 2)} s · exit 0`);
+  pair(checks, 'Took', `${number(report.measurements.elapsed_seconds, 1)} seconds`);
   pair(
     checks,
-    'Peak working set',
-    `${number(report.measurements.peak_working_set_bytes / 1048576, 1)} MiB`,
+    'Memory it needed',
+    `${number(report.measurements.peak_working_set_bytes / 1048576, 0)} MB`,
   );
-  pair(checks, 'Complete intervals', '8,760 / 8,760');
+  pair(checks, 'Hours filled in', 'All 8,760');
   pair(
     checks,
-    'CSV vs SQLite',
-    `max difference ${report.reconciliation.hourly_csv_sql_max_abs_error}`,
-  );
-  pair(
-    checks,
-    'Electric balance residual',
-    `${report.reconciliation.end_use_max_abs_error_j.Electricity.toExponential(2)} J`,
+    'Its two files agree to within',
+    `${report.reconciliation.hourly_csv_sql_max_abs_error}`,
   );
   pair(
     checks,
-    'Gas balance residual',
-    `${report.reconciliation.end_use_max_abs_error_j.NaturalGas.toExponential(2)} J`,
+    'Electricity unaccounted for',
+    `${report.reconciliation.end_use_max_abs_error_j.Electricity.toExponential(0)} joules`,
+  );
+  pair(
+    checks,
+    'Gas unaccounted for',
+    `${report.reconciliation.end_use_max_abs_error_j.NaturalGas.toExponential(0)} joules`,
   );
   const zoneList = $('zone-list');
   zoneList.replaceChildren();
@@ -370,7 +364,7 @@ function renderPanel() {
     const row = el('div');
     row.append(
       el('span', zone.name.replaceAll('_', ' ')),
-      el('span', `${number(zone.area_m2, 2)} m²${zone.name === 'ATTIC' ? ' · unconditioned' : ''}`),
+      el('span', `${number(zone.area_m2, 2)} m²${zone.name === 'ATTIC' ? ', not heated' : ''}`),
     );
     zoneList.append(row);
   }
@@ -387,8 +381,8 @@ function renderPanel() {
     building.append(
       svgNode('polygon', {
         points: points.map((v) => v.join(',')).join(' '),
-        fill: ['#735844', '#3a6261', '#435455', '#635e46', '#5f5151'][i],
-        stroke: '#d9d5c9',
+        fill: ['#f8e2c4', '#cdeee3', '#ffd9e0', '#ffe9a8', '#dccbf0'][i],
+        stroke: '#7a3d17',
         'stroke-width': 1,
       }),
     );
@@ -396,9 +390,9 @@ function renderPanel() {
       x: points.reduce((s, p) => s + p[0], 0) / points.length,
       y: points.reduce((s, p) => s + p[1], 0) / points.length + 4,
       'text-anchor': 'middle',
-      fill: '#fff6e9',
+      fill: '#3d1c08',
       'font-size': 12,
-      'font-family': 'Gabarito',
+      'font-family': 'Round',
     });
     text.textContent = floor.zone.replace('Perimeter_ZN_', 'P').replace('Core_ZN', 'Core');
     building.append(text);
@@ -428,7 +422,7 @@ async function watchJob(id) {
     if (state.state === 'completed') {
       job = null;
       await refreshRuns(state.run_id);
-      $('job-status').textContent = 'Simulation accepted. Native evidence is available.';
+      $('job-status').textContent = 'Done. That’s the new year on screen.';
       break;
     }
     if (['failed', 'cancelled', 'interrupted'].includes(state.state)) {
@@ -452,14 +446,13 @@ $('scenario-form').addEventListener('submit', async (event) => {
     });
     if (value.state === 'cached') {
       await selectRun(value.run_id);
-      $('job-status').textContent = 'Identical accepted input reused; no simulation rerun.';
+      $('job-status').textContent = 'That one’s been done already, so here it is.';
       $('submit').disabled = false;
       return;
     }
     job = value.id;
     $('cancel').disabled = false;
-    $('job-status').textContent =
-      'EnergyPlus is running. Current accepted result remains selected.';
+    $('job-status').textContent = 'Running the year. About ten seconds.';
     await watchJob(job);
   } catch (error) {
     notice(error.message, true);
@@ -474,7 +467,7 @@ $('cancel').addEventListener('click', async () => {
   $('cancel').disabled = true;
   try {
     await api(`/api/jobs/${job}/cancel`, {});
-    $('job-status').textContent = 'Cancelling native simulation…';
+    $('job-status').textContent = 'Stopping';
   } catch (error) {
     notice(error.message, true);
   }
@@ -532,7 +525,7 @@ async function start() {
     const base = meta.runs.find(
       (r) => r.parameters.lighting === 1 && r.parameters.infiltration === 1,
     );
-    if (!base) throw new Error('No accepted baseline. Run python scripts/build_examples.py.');
+    if (!base) throw new Error('The first year’s missing. Run python scripts/build_examples.py.');
     baseline = await fetchReport(base.run_id);
     $('run').replaceChildren(
       ...meta.runs.map((r) => {
@@ -546,22 +539,21 @@ async function start() {
     $('submit').disabled = !meta.native_available;
     if (!meta.native_available)
       $('job-status').textContent =
-        'Retained native evidence is available. Install the pinned runtime to execute a new scenario.';
+        'To run your own, install the simulator first: python scripts/bootstrap_energyplus.py';
     const source = $('weather-source');
-    pair(source, 'Station', `${weather.station} · ${weather.station_id}`);
-    pair(source, 'Location', `${weather.latitude}°, ${weather.longitude}°`);
-    pair(source, 'Elevation', `${weather.elevation_m} m`);
-    pair(source, 'Calendar', '365 days · standard UTC−07');
-    pair(source, 'Selected source months', weather.selected_months);
-    $('source-hash').textContent = `Original EPW SHA-256\n${weather.source_sha256}`;
+    pair(source, 'Weather station', `${weather.station}, ${weather.station_id}`);
+    pair(source, 'Where', `${weather.latitude}°, ${weather.longitude}°`);
+    pair(source, 'Height above the sea', `${weather.elevation_m} m`);
+    pair(source, 'Calendar', '365 days, clocks never change');
+    pair(source, 'Which year each month is from', weather.selected_months);
+    $('source-hash').textContent = `Fingerprint of the weather file\n${weather.source_sha256}`;
     await selectRun(base.run_id);
     if (meta.issues.length) notice(meta.issues.join(' · '), true);
     if (meta.active_job) {
       job = meta.active_job.id;
       $('submit').disabled = true;
       $('cancel').disabled = false;
-      $('job-status').textContent =
-        'Reconnected to the active simulation; accepted results remain available.';
+      $('job-status').textContent = 'Still running the one you started.';
       watchJob(job).catch((error) => notice(error.message, true));
     }
   } catch (error) {

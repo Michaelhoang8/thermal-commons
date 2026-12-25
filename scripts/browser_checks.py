@@ -52,52 +52,47 @@ def main():
             page.on("pageerror", lambda error: errors.append(str(error)))
             try:
                 page.goto(base)
-                expect(page.locator("#notice")).to_contain_text(
-                    "Baseline · native EnergyPlus", timeout=40000
-                )
-                assert page.evaluate("document.fonts.check('16px Gabarito')")
-                expect(page.locator("#electric-total")).to_have_text("63,842.9")
+                assert page.evaluate("document.fonts.check('16px Round')")
+                expect(page.locator("#electric-total")).to_have_text("63,843", timeout=40000)
                 page.screenshot(path=str(directory / "calendar.png"), full_page=True)
-                page.get_by_label("Accepted scenario", exact=True).select_option(
-                    label="Lighting −25%"
+                page.get_by_label("Showing", exact=True).select_option(label="Better lights")
+                expect(page.locator("#electric-total")).to_have_text("58,995")
+                page.get_by_label("Only what changed", exact=True).check()
+                expect(page.locator("#comparison-note")).to_contain_text(
+                    "still shows the full amounts"
                 )
-                expect(page.locator("#notice")).to_contain_text("Lighting −25%")
-                page.get_by_label("Calendar difference from baseline", exact=True).check()
-                expect(page.locator("#comparison-note")).to_contain_text("details are absolute")
                 page.locator("#calendar").focus()
                 page.keyboard.press("ArrowRight")
                 expect(page.locator("#day-title")).to_have_text("January 2")
                 checks.append(
                     "native scenario, calendar-only difference and keyboard hour selection"
                 )
-                page.get_by_role("button", name="Inspect building & zones", exact=True).click()
+                page.get_by_role("button", name="See the building", exact=True).click()
                 expect(page.locator("#building polygon")).to_have_count(5)
-                page.get_by_role("tab", name="Source", exact=True).click()
+                page.get_by_role("tab", name="Weather", exact=True).click()
                 expect(page.locator("#weather-source")).to_contain_text("3031092")
                 with page.expect_download() as download:
-                    page.get_by_role("link", name="Original EPW", exact=True).click()
+                    page.get_by_role("link", name="The weather file", exact=True).click()
                 download.value.save_as(directory / "original.epw")
                 assert (directory / "original.epw").read_bytes() == (
                     ROOT / "sources/weather/Calgary.epw"
                 ).read_bytes()
-                page.get_by_role("tab", name="Diagnostics", exact=True).click()
+                page.get_by_role("tab", name="Checks", exact=True).click()
                 expect(page.locator("#diagnostics")).to_contain_text("Warning")
                 page.screenshot(path=str(directory / "diagnostics.png"), full_page=True)
-                page.get_by_role("tab", name="Scenario", exact=True).click()
-                page.get_by_label("Lighting factor", exact=True).fill("0.82")
-                page.get_by_label("Infiltration factor", exact=True).fill("0.71")
-                page.get_by_role("button", name="Run scenario", exact=True).click()
-                expect(page.locator("#job-status")).to_contain_text(
-                    "Simulation accepted", timeout=90000
-                )
+                page.get_by_role("tab", name="Change", exact=True).click()
+                page.get_by_label("Power the lights use", exact=True).fill("0.82")
+                page.get_by_label("Draughts", exact=True).fill("0.71")
+                page.get_by_role("button", name="Run the year", exact=True).click()
+                expect(page.locator("#job-status")).to_contain_text("Done", timeout=90000)
                 run_id = page.locator("#run").input_value()
                 assert len(run_id) == 64
-                page.get_by_role("button", name="Close simulation panel", exact=True).click()
+                page.get_by_role("button", name="Close", exact=True).click()
                 with page.expect_download() as download:
-                    page.get_by_role("link", name="Scenario JSON", exact=True).click()
+                    page.get_by_role("link", name="Save the numbers", exact=True).click()
                 download.value.save_as(directory / "scenario.json")
                 with page.expect_download() as download:
-                    page.get_by_role("link", name="Hourly CSV", exact=True).click()
+                    page.get_by_role("link", name="Save every hour", exact=True).click()
                 download.value.save_as(directory / "hourly.csv")
                 subprocess.run(
                     [
@@ -119,22 +114,18 @@ def main():
                 checks.append(
                     "real native execution and independently reconciled JSON/CSV downloads"
                 )
-                page.get_by_role("button", name="Simulation & assumptions", exact=True).click()
-                page.get_by_role("button", name="Run scenario", exact=True).click()
-                expect(page.locator("#job-status")).to_contain_text(
-                    "Identical accepted input reused"
-                )
-                page.get_by_label("Lighting factor", exact=True).fill("0.83")
-                page.get_by_role("button", name="Run scenario", exact=True).click()
-                expect(
-                    page.get_by_role("button", name="Cancel simulation", exact=True)
-                ).to_be_enabled()
-                page.get_by_role("button", name="Cancel simulation", exact=True).click()
+                page.get_by_role("button", name="Change something", exact=True).click()
+                page.get_by_role("button", name="Run the year", exact=True).click()
+                expect(page.locator("#job-status")).to_contain_text("done already")
+                page.get_by_label("Power the lights use", exact=True).fill("0.83")
+                page.get_by_role("button", name="Run the year", exact=True).click()
+                expect(page.get_by_role("button", name="Stop", exact=True)).to_be_enabled()
+                page.get_by_role("button", name="Stop", exact=True).click()
                 expect(page.locator("#job-status")).to_contain_text("cancelled", timeout=20000)
                 expect(page.locator("#run")).to_have_value(run_id)
                 page.screenshot(path=str(directory / "cancelled.png"), full_page=True)
                 checks.append("idempotent reuse and cancellation preserving accepted selection")
-                page.get_by_role("button", name="Close simulation panel", exact=True).click()
+                page.get_by_role("button", name="Close", exact=True).click()
                 page.set_viewport_size({"width": 390, "height": 844})
                 page.wait_for_function("""() => {
                   const svg = document.querySelector('#day-profile');
@@ -169,15 +160,22 @@ def main():
                 )
                 page.screenshot(path=str(directory / "mobile.png"), full_page=True)
                 page.goto(base + "/legacy/")
-                page.get_by_role("button", name="Compare methods", exact=True).click()
+                page.get_by_role("button", name="Race all three", exact=True).click()
                 expect(page.locator("#summary tr")).to_have_count(3, timeout=20000)
-                assert page.evaluate(
-                    "getComputedStyle(document.body).fontFamily.includes('Gabarito')"
-                )
+                assert page.evaluate("getComputedStyle(document.body).fontFamily.includes('Round')")
                 checks.append("mobile layout and real preserved Poisson worker comparison")
                 checks.append(
                     "narrow day-profile: 12 px labels, fixed readable height and five bounded non-overlapping ticks"
                 )
+                page.goto(base + "/warm")
+                page.locator("#temp").focus()
+                page.keyboard.press("Home")
+                expect(page.locator("#tells")).to_contain_text("It’s off")
+                page.locator("#city").select_option("San Francisco")
+                expect(page.locator("#yearsaid")).to_contain_text("of the heat")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.screenshot(path=str(directory / "warm-phone.png"))
+                checks.append("heat pump page on a phone")
                 assert not errors, errors
             except Exception:
                 page.screenshot(path=str(directory / "failure.png"), full_page=True)

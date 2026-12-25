@@ -3,26 +3,29 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Thermal Commons</title>
+    <title>How heat spreads</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header>
-      <h1>Thermal Commons</h1>
-      <select id="example" aria-label="Experiment">
+      <h1>How heat spreads</h1>
+      <a href="/">Back to the office</a>
+      <select id="example" aria-label="Set-up">
         <option value="wall">One warm wall</option>
-        <option value="source">Uniform heat generation</option>
-        <option value="pin">A fixed hot center</option></select
-      ><button id="settings-open">Solver settings</button
-      ><button id="solve" class="primary">Solve</button><button id="compare">Compare methods</button
-      ><button id="cancel" disabled>Cancel</button>
+        <option value="source">Warm all over</option>
+        <option value="pin">Something hot in the middle</option></select
+      ><button id="settings-open">Settings</button
+      ><button id="solve" class="primary">Work it out</button
+      ><button id="compare">Race all three</button><button id="cancel" disabled>Stop</button>
     </header>
     <main>
       <div class="field-head">
-        <span id="view-label">Initial guess</span
-        ><label class="contour-control" title="Nine interpolated levels between the displayed minimum and maximum"
-          ><input id="isotherms" type="checkbox" checked /> Isotherms</label
-        ><span>−∇²T = q</span>
+        <span id="view-label"></span
+        ><label
+          class="contour-control"
+          title="Nine lines, each joining places that are equally warm"
+          ><input id="isotherms" type="checkbox" checked /> Lines of equal warmth</label
+        >
       </div>
       <div class="field-cross">
         <label class="edge top">Top<input id="top" type="number" value="100" step="any" /></label
@@ -35,49 +38,49 @@
           id="field"
           width="630"
           height="630"
-          aria-label="Temperature field and editable interior cells"
+          aria-label="How warm it is across a square plate. Press on it to add something."
         ></canvas>
       </div>
       <div class="scale"><span id="minimum"></span><i></i><span id="maximum"></span></div>
       <div class="tool-dock">
         <div class="paint">
           <label
-            >Cell tool<select id="tool">
-              <option value="inspect">Inspect</option>
-              <option value="pin">Fixed temperature</option>
-              <option value="source">Source strength</option>
-              <option value="erase">Erase constraint</option>
+            >Pressing on it<select id="tool">
+              <option value="inspect">Reads the warmth</option>
+              <option value="pin">Pins it at</option>
+              <option value="source">Adds a heater of</option>
+              <option value="erase">Rubs it out</option>
             </select></label
-          ><label>Value<input id="paint-value" type="number" value="150" step="any" /></label>
+          ><label>How much<input id="paint-value" type="number" value="150" step="any" /></label>
         </div>
         <div class="coordinates">
-          <label>X <input id="x" type="number" min="0" value="10" /></label
-          ><label>Y <input id="y" type="number" min="0" value="10" /></label
-          ><button id="cell">Apply cell tool</button>
+          <label>Across <input id="x" type="number" min="0" value="10" /></label
+          ><label>Down <input id="y" type="number" min="0" value="10" /></label
+          ><button id="cell">Do it there</button>
         </div>
         <p id="probe" class="hint"></p>
       </div>
       <p id="status" role="status" aria-live="polite"></p>
       <details id="results" hidden>
-        <summary>Convergence &amp; exports</summary>
+        <summary>Who got there first</summary>
         <div class="field-top">
-          <h2>Convergence</h2>
-          <span>LOG RESIDUAL / ITERATION</span>
+          <h2>Getting closer</h2>
+          <span>Lower is closer. Every step down is ten times better.</span>
         </div>
         <svg
           id="chart"
           viewBox="0 0 900 240"
           role="img"
-          aria-label="Residual convergence chart"
+          aria-label="How wrong each method still was after each go"
         ></svg>
         <div class="table-scroll">
           <table>
             <thead>
               <tr>
-                <th>Method</th>
-                <th>Sweeps</th>
-                <th>Residual ∞</th>
-                <th>Outcome</th>
+                <th>Way</th>
+                <th>Goes over it</th>
+                <th>Still out by</th>
+                <th>Did it finish?</th>
                 <th></th>
               </tr>
             </thead>
@@ -85,38 +88,43 @@
           </table>
         </div>
         <div class="buttons exports">
-          <button id="csv">Export field CSV</button
-          ><button id="report">Export complete analysis</button>
+          <button id="csv">Save the grid</button><button id="report">Save the numbers</button>
         </div>
       </details>
       <details class="model">
-        <summary>Model &amp; cell markers</summary>
+        <summary>How it works</summary>
         <p>
-          Squares mark fixed interior temperatures; dots mark source patches. Model coordinates run
-          from 0 to 1 on both axes. This is a steady-state model, not a transient heat simulation.
+          It guesses, then goes over the grid again and again, making every square the average of
+          its neighbours, until nothing changes. That’s where the heat settles in the end, not how
+          long it takes. Squares mark places you pinned, dots mark heaters.
         </p>
       </details>
     </main>
     <dialog id="settings-panel" aria-labelledby="settings-title">
       <div class="dialog-head">
-        <h2 id="settings-title">Solver settings</h2>
+        <h2 id="settings-title">Settings</h2>
         <button id="settings-close">Close</button>
       </div>
-      <label>Background source<input id="background" type="number" value="0" step="any" /></label
+      <label
+        >Heat coming in everywhere<input
+          id="background"
+          type="number"
+          value="0"
+          step="any" /></label
       ><label
-        >Grid width<input id="size" type="number" min="5" max="41" value="21" /><small
-          >5–41 nodes; resizing clears painted cells</small
+        >Squares across<input id="size" type="number" min="5" max="41" value="21" /><small
+          >5 to 41. Changing it wipes what you’ve added.</small
         ></label
       >
-      <h2 class="solver-heading">Solver settings</h2>
+      <h2 class="solver-heading">How it works it out</h2>
       <label
-        >Method<select id="method">
-          <option value="sor">SOR</option>
-          <option value="gs">Gauss–Seidel</option>
-          <option value="jacobi">Jacobi</option>
+        >Way<select id="method">
+          <option value="sor">Overshoot on purpose (SOR)</option>
+          <option value="gs">Use the newest numbers (Gauss–Seidel)</option>
+          <option value="jacobi">Use last time’s numbers (Jacobi)</option>
         </select></label
       ><label
-        >SOR relaxation ω<input
+        >How far to overshoot<input
           id="omega"
           type="number"
           min="0.1"
@@ -126,7 +134,7 @@
       /></label>
       <div class="pairs">
         <label
-          >Residual tolerance<input
+          >Good enough when it’s out by<input
             id="tolerance"
             type="number"
             min="0.000001"
@@ -134,12 +142,14 @@
             step="any"
             value="0.001" /></label
         ><label
-          >Iteration limit<input id="limit" type="number" min="1" max="5000" value="3000"
+          >Give up after<input id="limit" type="number" min="1" max="5000" value="3000"
         /></label>
       </div>
       <div class="buttons">
-        <button id="save">Save experiment</button
-        ><label class="file">Open experiment<input id="import" type="file" accept=".json" /></label>
+        <button id="save">Save it</button
+        ><label class="file"
+          >Open a saved one<input id="import" type="file" accept=".json"
+        /></label>
       </div>
       <p id="settings-status" role="status"></p>
     </dialog>

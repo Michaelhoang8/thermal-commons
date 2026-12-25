@@ -20,7 +20,14 @@ The factors, common climate-control adaptations, JSON contracts, deterministic f
 
 ## Fonts
 
-Gabarito and Recursive are locally bundled from pinned commits of Google Fonts. Exact hashes, URLs and sizes are in `web/fonts/manifest.json`; each original SIL Open Font License is retained. Recursive's `MONO` variation axis is used for numerical metadata.
+Leckerli One and M PLUS Rounded 1c, under the SIL Open Font License, with the licence files beside them.
+
+## The heat pump page
+
+- `warm/weather.json`: hourly outdoor temperatures, to the nearest half degree. Calgary is this repo's CWEC file. Chicago, Golden and San Francisco are TMY3 files that ship with EnergyPlus, from the US Department of Energy.
+- `warm/tests.json`: 6,093 cold-climate results for air-to-water heat pumps, read from the Heat Pump Keymark sheets in [hplib](https://github.com/FZJ-IEK3-VSA/hplib) (data CC BY 4.0, FZJ-IEK3-VSA). `warm/pack.py` picks out the complete ones and drops repeats. Nothing in them is changed.
+- Hours at each temperature in the lab's cold year: EN 14825, colder climate.
+- Starting numbers on the page: Alberta's 2025 to 2026 default electricity rate, 12.02 cents; a two-year gas rate of $4.57 a gigajoule; grid intensity of 335 g a kWh for 2024 from [alberta.ca](https://www.alberta.ca/albertas-greenhouse-gas-emissions-reduction-performance), quoting the National Inventory Report. All looked up on 25 December 2026. Natural gas is taken as 50.3 kg of CO2 a gigajoule.
 
 ## Not covered
 
